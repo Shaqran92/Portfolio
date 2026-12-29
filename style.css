@@ -651,10 +651,17 @@ footer {
 
 /* Skip layout below the fold. Remember rendered heights when scrolling back. */
 @media screen {
-  :is(#skills, #projects, #research, #achievements, #services, #contact) {
+  :is(#about, #skills, #projects, #research, #achievements, #services, #contact) {
     content-visibility: auto;
     overflow-clip-margin: 6vw;
     contain-intrinsic-block-size: auto var(--section-height);
+  }
+  #about {
+    --section-height: 550px;
+  }
+  footer.wrap {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 82px;
   }
   #contact {
     --section-height: 750px;
@@ -676,6 +683,9 @@ footer {
   }
 }
 @media screen and (max-width: 900px) {
+  #about {
+    --section-height: 860px;
+  }
   #contact {
     --section-height: 920px;
   }

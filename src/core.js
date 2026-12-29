@@ -1,3 +1,4 @@
+import KnotWorker from './knot.worker.js?worker&inline'
 import { renderer } from './renderer.js'
 let canvas = document.querySelector('#core')
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
@@ -116,7 +117,7 @@ function fallback() {
 function init(useWorker = true) {
   if (useWorker && canvas.transferControlToOffscreen && window.Worker) {
     try {
-      worker = new Worker(new URL('./knot.worker.js', import.meta.url), { type: 'module' })
+      worker = new KnotWorker()
       worker.onerror = (event) => {
         event.preventDefault()
         fallback()

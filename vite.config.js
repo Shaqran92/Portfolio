@@ -1,4 +1,6 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
+import { paths } from './src/icons.js'
+import { profile } from './src/content.js'
 import { defineConfig } from 'vite'
 import { seoPages, siteOrigin } from './scripts/seo.js'
 import { dirname, join } from 'node:path'
@@ -38,7 +40,17 @@ export default defineConfig({
       transformIndexHtml: {
         order: 'pre',
         handler(html) {
-          return seo.home(html).replace('<div id="offer"></div>', () => readFileSync(services, 'utf8'))
+          // Render the header and social links at their final size before the first paint.
+          const links = `<a href="${profile.github}"><b data-icon="github"></b>GitHub</a><a href="${profile.linkedin}"><b data-icon="linkedin"></b>LinkedIn</a>`
+          return seo
+            .home(html)
+            .replace('<div id="offer"></div>', () => readFileSync(services, 'utf8'))
+            .replaceAll('<div class="links"></div>', `<div class="links">${links}</div>`)
+            .replace(
+              /data-icon="(\w+)"([^>]*)>/g,
+              (tag, key) =>
+                tag + `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[key]}"/></svg>`,
+            )
         },
       },
     },

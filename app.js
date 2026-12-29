@@ -2,7 +2,6 @@ import { beginSwitch, revealSections } from './src/transitions.js'
 import './src/showcase.css'
 import { skillTiles } from './src/showcase.js'
 import { profile, skills, levels } from './src/content.js'
-import { paths } from './src/icons.js'
 import './src/projects.js'
 import './src/work.css'
 import './src/services.css'
@@ -43,12 +42,6 @@ wireServices()
 $('#email').textContent = profile.email
 $('#email').href = 'mailto:' + profile.email
 $('#location').textContent = profile.location
-for (const links of document.querySelectorAll('.links')) {
-  links.innerHTML = `<a href="${profile.github}"><b data-icon="github"></b>GitHub</a><a href="${profile.linkedin}"><b data-icon="linkedin"></b>LinkedIn</a>`
-}
-for (const el of document.querySelectorAll('[data-icon]')) {
-  el.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[el.dataset.icon]}"/></svg>`
-}
 const menu = $('#menu')
 function toggle(open) {
   menu.setAttribute('aria-expanded', String(open))
