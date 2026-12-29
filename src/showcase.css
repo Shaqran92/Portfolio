@@ -6,11 +6,7 @@
   border-radius: 22px;
   min-width: 0;
 }
-#slides {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
+
 .podium a,
 #slides a {
   color: var(--brand);
@@ -139,7 +135,6 @@ li:nth-child(3n) .skill-icon {
   align-items: stretch;
 }
 #slides article {
-  flex: 0 0 100%;
   display: grid;
   grid-template-columns: 48% 1fr;
   align-items: center;
@@ -305,7 +300,6 @@ li:nth-child(3n) .skill-icon {
   padding: 0;
 }
 
-
 .bio-panel a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -349,8 +343,17 @@ li:nth-child(3n) .skill-icon {
   font-size: 14px;
 }
 
-#slides article[hidden] {
-  display: none;
+/* Share one grid cell so different certificate titles never shift the section below. */
+#slides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+#slides article {
+  grid-area: 1 / 1;
+}
+#slides article[inert] {
+  visibility: hidden;
+  pointer-events: none;
 }
 #slides {
   background: linear-gradient(120deg, #162d2c, #0f191c 70%);
@@ -472,8 +475,12 @@ html:has(#viewer[open]) {
   color: var(--brand);
 }
 
-.research-notes h3 { margin-bottom: 24px; }
-.research-notes details p:last-child { margin-bottom: 0; }
+.research-notes h3 {
+  margin-bottom: 24px;
+}
+.research-notes details p:last-child {
+  margin-bottom: 0;
+}
 
 .research-notes summary {
   display: flex;
@@ -504,7 +511,9 @@ html:has(#viewer[open]) {
 @media (prefers-reduced-motion: no-preference) {
   .research-notes summary,
   .research-notes summary::after {
-    transition: transform 300ms ease, color 220ms ease;
+    transition:
+      transform 300ms ease,
+      color 220ms ease;
   }
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
     .research-notes details::details-content {
@@ -514,7 +523,7 @@ html:has(#viewer[open]) {
       block-size: 0;
       opacity: 0;
       transition:
-        block-size 360ms cubic-bezier(.22, .7, .25, 1),
+        block-size 360ms cubic-bezier(0.22, 0.7, 0.25, 1),
         opacity 220ms ease,
         content-visibility 360ms allow-discrete;
     }

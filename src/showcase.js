@@ -1,7 +1,6 @@
-import { beginSwitch } from './transitions.js'
+import { beginSwitch, transitionCertificate } from './transitions.js'
 import { showcase } from './rail.js'
 const $ = (selector) => document.querySelector(selector)
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 export function skillTiles(group) {
   return (
     '<ul class="tiles">' +
@@ -54,26 +53,21 @@ courses.forEach(([file, name, issuer, date, id], i) => {
   )
 })
 function select(index, manual = false) {
+  const previous = current
   current = (index + courses.length) % courses.length
   rail
     .querySelectorAll('button')
     .forEach((b, i) => b.setAttribute('aria-pressed', i % courses.length === current))
   Array.from(slides.children).forEach((slide, i) => {
     slide.inert = i !== current
-    slide.hidden = slide.inert
+    slide.setAttribute('aria-hidden', String(slide.inert))
   })
   if (manual && !rail.classList.contains('moving'))
     rail
       .querySelectorAll('button')
       [current].scrollIntoView({ inline: 'center', block: 'nearest', container: 'nearest' })
-  if (carousel.visible && !reduced.matches && slides.children[current].animate)
-    slides.children[current].animate(
-      [
-        { opacity: 0.2, transform: 'translateX(35px)' },
-        { opacity: 1, transform: 'translateX(0)' },
-      ],
-      { duration: 450 },
-    )
+  if (carousel.visible && previous !== current)
+    transitionCertificate(slides, previous, current, Math.sign(index - previous))
   carousel.schedule()
 }
 let start
@@ -99,7 +93,7 @@ tabs.forEach((tab, i) => {
   tab.addEventListener('click', (event) => {
     event.preventDefault()
     history.replaceState(null, '', tab.hash)
-    setBio(i,true)
+    setBio(i, true)
   })
   tab.onkeydown = (event) => {
     const n = tabs.length

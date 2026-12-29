@@ -1,4 +1,4 @@
-import { beginSwitch } from './src/transitions.js'
+import { beginSwitch, revealSections } from './src/transitions.js'
 import './src/showcase.css'
 import { skillTiles } from './src/showcase.js'
 import { profile, skills, levels } from './src/content.js'
@@ -127,21 +127,5 @@ buttons(
 )
 showSkill(0)
 
-const observer = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue
-    if (!motion.matches && entry.target.animate)
-      entry.target.animate(
-        [
-          { opacity: 0.35, transform: 'translateY(22px)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        { duration: 580, easing: 'ease-out' },
-      )
-    if (!entry.target.matches('.feature,.explorer')) observer.unobserve(entry.target)
-  }
-})
-document
-  .querySelectorAll('h2,.columns:not(.bio-panel),.feature,.service-card,.explorer,.podium article')
-  .forEach((el) => observer.observe(el))
+revealSections()
 import './src/viewer.js'
