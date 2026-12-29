@@ -1,1510 +1,499 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Preconnect for Performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    <link rel="dns-prefetch" href="https://api.emailjs.com">
-
-    <!-- Preload Critical Resources -->
-    <link rel="preload" href="assets/css/styles.css" as="style">
-    <link rel="preload" href="assets/js/script.js" as="script">
-
-    <!-- Primary SEO Meta Tags -->
-    <title>Shaqran Hussain | Python Developer &amp; AI Engineer | Portfolio</title>
-    <meta name="title" content="Shaqran Hussain | Python Developer &amp; AI Engineer | Portfolio">
-    <meta name="description"
-        content="Shaqran Hussain - Python Developer, AI Engineer &amp; Data Analyst. OpenHack'25 Hackathon Winner. Specializing in PyQt6 desktop applications, custom Machine Learning models, Clean Architecture (DDD), and interactive data dashboards. View projects &amp; contact.">
-    <meta name="keywords"
-        content="Shaqran Hussain, Python Developer Pakistan, Data Analyst Pakistan, QA Prompt Engineer, Software Engineer Pakistan, Desktop App Developer, PyQt6 Developer, Machine Learning Engineer, AI Developer Pakistan, Data Science, Hire Python Developer, OpenHack Winner, GDSC Technical Lead, Mehran University, Portfolio, Freelance Developer Pakistan, Khairpur, Sindh">
-    <meta name="author" content="Shaqran Hussain">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="language" content="English">
-    <meta name="revisit-after" content="3 days">
-    <meta name="rating" content="general">
-    <meta name="distribution" content="global">
-    <meta name="coverage" content="Worldwide">
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://www.shaqranhussain.dev/">
-
-    <!-- Geo Tags -->
-    <meta name="geo.region" content="PK-SD">
-    <meta name="geo.placename" content="Khairpur Mirs, Sindh, Pakistan">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.shaqranhussain.dev/">
-    <meta property="og:title" content="Shaqran Hussain - Python Developer & AI Engineer">
-    <meta property="og:description"
-        content="OpenHack'25 Winner. Building production-grade desktop apps with custom ML models, AI-powered tools, and interactive data dashboards.">
-    <meta property="og:image" content="https://www.shaqranhussain.dev/assets/images/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:site_name" content="Shaqran Hussain Portfolio">
-    <meta property="og:locale" content="en_US">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://www.shaqranhussain.dev/">
-    <meta name="twitter:title" content="Shaqran Hussain - Python Developer & AI Engineer">
-    <meta name="twitter:description"
-        content="OpenHack'25 Winner. Building production-grade desktop apps with custom ML models, AI-powered tools, and interactive data dashboards.">
-    <meta name="twitter:image" content="https://www.shaqranhussain.dev/assets/images/og-image.png">
-    <meta name="twitter:creator" content="@shaqranhussain">
-
-    <!-- Favicon - Multiple sizes for Google Search & browsers -->
-    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon.png">
-    <link rel="shortcut icon" href="/assets/images/favicon.ico">
-
-    <!-- Theme Color -->
-    <meta name="theme-color" content="#0a0a1a">
-    <meta name="msapplication-TileColor" content="#0a0a1a">
-
-    <!-- Structured Data - JSON-LD -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shaqran Hussain — Python Developer &amp; Applied AI | Hyderabad, Sindh, Pakistan</title>
+    <meta
+      name="description"
+      content="Explore Shaqran Hussain’s machine learning projects, Python applications, data dashboards and medical imaging research at MUET in Pakistan."
+    />
+    <link rel="canonical" href="https://shaqranhussain.dev/" />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preload" as="font" crossorigin href="/jakarta.woff2" />
+    <meta name="theme-color" content="#0b1012" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Shaqran Hussain — Python & Applied AI" />
+    <meta
+      property="og:description"
+      content="From an award-winning study assistant to a comparison of actual and forecast taxi demand. Explore my software and research."
+    />
+    <meta property="og:url" content="https://shaqranhussain.dev/" />
+    <meta property="og:image" content="https://shaqranhussain.dev/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shaqran Hussain – Python, applied AI and data science" />
+    <meta name="twitter:image:alt" content="Shaqran Hussain – Python, applied AI and data science" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shaqran Hussain — Python & Applied AI" />
+    <meta name="twitter:image" content="https://shaqranhussain.dev/share.png" />
+    <meta
+      name="twitter:description"
+      content="Python applications, machine learning and data science by Shaqran Hussain."
+    />
     <script type="application/ld+json">
-    {
+      {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Shaqran Hussain",
-        "url": "https://www.shaqranhussain.dev",
-        "image": "https://www.shaqranhussain.dev/assets/images/og-image.png",
-        "jobTitle": ["Python Developer", "AI Engineer", "QA Prompt Engineer", "Data Analyst"],
-        "worksFor": {
-            "@type": "Organization",
-            "name": "99 Technologies"
-        },
-        "alumniOf": {
-            "@type": "CollegeOrUniversity",
-            "name": "Mehran University SZAB Campus Khairpur Mirs"
-        },
-        "knowsAbout": ["Python", "PyQt6", "Machine Learning", "AI", "Clean Architecture", "DDD", "Data Analysis", "Desktop Applications", "Flask", "Docker", "Prompt Engineering", "Data Science", "Power BI", "SQL"],
-        "sameAs": [
-            "https://github.com/Shaqran92",
-            "https://www.linkedin.com/in/shaqranhussain01/"
-        ],
-        "award": ["OpenHack'25 Hackathon Winner", "GDSC Technical Lead"]
-    }
+        "url": "https://shaqranhussain.dev/",
+        "sameAs": ["https://github.com/Shaqran92", "https://linkedin.com/in/shaqranhussain01"],
+        "knowsAbout": ["Python", "Machine learning", "Data analysis"]
+      }
     </script>
-
-    <!-- Security Headers -->
-    <meta http-equiv="X-Frame-Options" content="DENY">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://api.emailjs.com; manifest-src 'self';">
-
-    <!-- PWA Manifest -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#00d9ff">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Shaqran.dev">
-
-    <!-- Font Awesome Icons with SRI -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
-        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer">
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/styles.css">
-
-    <!-- Preloader Styles -->
-    <style>
-        /* Hide scrollbar during loading */
-        html:has(.preloader:not(.hidden)) {
-            overflow: hidden;
-        }
-
-        html:has(.preloader:not(.hidden))::-webkit-scrollbar {
-            display: none;
-        }
-
-        html:has(.preloader:not(.hidden)) {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        .preloader {
-            position: fixed;
-            inset: 0;
-            background: #000000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
-        }
-
-        .preloader.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        .loader {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 30px;
-            position: relative;
-        }
-
-        .loader-rings {
-            position: absolute;
-            width: 180px;
-            height: 180px;
-            top: -30px;
-        }
-
-        .ring {
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            border: 2px solid transparent;
-        }
-
-        .ring-1 {
-            border-top-color: #00d9ff;
-            animation: spin 2s linear infinite;
-        }
-
-        .ring-2 {
-            inset: 15px;
-            border-right-color: #0066ff;
-            animation: spin 2.5s linear infinite reverse;
-        }
-
-        .ring-3 {
-            inset: 30px;
-            border-bottom-color: #7c3aed;
-            animation: spin 3s linear infinite;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        .loader-logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 3rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #00d9ff 0%, #0066ff 50%, #7c3aed 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            position: relative;
-            z-index: 2;
-            animation: glow-pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes glow-pulse {
-
-            0%,
-            100% {
-                filter: drop-shadow(0 0 20px rgba(0, 217, 255, 0.5));
-                transform: scale(1);
-            }
-
-            50% {
-                filter: drop-shadow(0 0 40px rgba(0, 102, 255, 0.8));
-                transform: scale(1.05);
-            }
-        }
-
-        .loader-progress-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            margin-top: 60px;
-        }
-
-        .loader-bar {
-            width: 200px;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .loader-progress {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #00d9ff, #0066ff, #7c3aed);
-            border-radius: 4px;
-            transition: width 0.1s ease;
-        }
-
-        .loader-percentage {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.7);
-            letter-spacing: 2px;
-        }
-    </style>
-</head>
-
-<body>
-    <!-- NoScript Fallback -->
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
     <noscript>
-        <div
-            style="position: fixed; top: 0; width: 100%; background: linear-gradient(135deg, #ef4444, #dc2626); color: white; padding: 16px; text-align: center; z-index: 10000; font-family: sans-serif;">
-            ⚠️ This website requires JavaScript to function properly. Please enable JavaScript in your browser settings.
-        </div>
+      <style>
+        #menu,
+        .visual,
+        .filters,
+        #list,
+        .feature,
+        form,
+        #issuers,
+        #slides,
+        .explorer,
+        .bio-nav {
+          display: none !important;
+        }
+        .bio-panel {
+          margin-bottom: 34px;
+        }
+        .hero {
+          grid-template-columns: 100%;
+          min-height: auto;
+        }
+        #navigation {
+          display: flex;
+          position: static;
+          flex-wrap: wrap;
+          width: auto;
+          gap: 10px;
+        }
+        header .wrap {
+          flex-wrap: wrap;
+          padding: 14px 0;
+        }
+        header {
+          position: static;
+        }
+        .fallback a {
+          color: #88e9c2;
+          text-decoration: underline;
+        }
+      </style>
     </noscript>
-
-    <!-- Skip to main content for accessibility -->
-    <a href="#home" class="skip-to-content">Skip to main content</a>
-
-    <!-- Scroll Progress Bar -->
-    <div class="scroll-progress" id="scroll-progress"></div>
-
-    <!-- Preloader -->
-    <div class="preloader" id="preloader">
-        <div class="loader">
-            <!-- Animated Rings -->
-            <div class="loader-rings">
-                <div class="ring ring-1"></div>
-                <div class="ring ring-2"></div>
-                <div class="ring ring-3"></div>
-            </div>
-            <!-- Logo -->
-            <span class="loader-logo">SH</span>
-            <!-- Progress -->
-            <div class="loader-progress-container">
-                <div class="loader-bar">
-                    <div class="loader-progress"></div>
-                </div>
-                <span class="loader-percentage">0%</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Background Effects -->
-    <div class="bg-grid"></div>
-    <div class="bg-gradient"></div>
-    <div class="cursor-glow" id="cursor-glow"></div>
-
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-        <div class="nav-container">
-            <a href="#home" class="nav-logo" aria-label="Shaqran Hussain - Home">
-                <span class="logo-text">Shaqran.dev</span>
-            </a>
-            <ul class="nav-menu" id="nav-menu" role="menu" aria-label="Main menu">
-                <button class="nav-close" id="nav-close" aria-label="Close navigation menu">
-                    <i class="fas fa-times" aria-hidden="true"></i>
-                </button>
-                <li class="nav-item" role="none"><a href="#home" class="nav-link active" role="menuitem"
-                        aria-current="page">Home</a></li>
-                <li class="nav-item" role="none"><a href="#about" class="nav-link" role="menuitem">About</a></li>
-                <li class="nav-item" role="none"><a href="#skills" class="nav-link" role="menuitem">Skills</a></li>
-                <li class="nav-item" role="none"><a href="#experience" class="nav-link" role="menuitem">Experience</a>
-                </li>
-                <li class="nav-item" role="none"><a href="#education" class="nav-link" role="menuitem">Education</a>
-                </li>
-                <li class="nav-item" role="none"><a href="#achievements" class="nav-link"
-                        role="menuitem">Achievements</a></li>
-                <li class="nav-item" role="none"><a href="#certificates" class="nav-link"
-                        role="menuitem">Certificates</a></li>
-                <li class="nav-item" role="none"><a href="#projects" class="nav-link" role="menuitem">Projects</a></li>
-                <li class="nav-item" role="none"><a href="#services" class="nav-link" role="menuitem">Services</a></li>
-                <li class="nav-item" role="none"><a href="#contact" class="nav-link" role="menuitem">Contact</a></li>
-            </ul>
-            <div class="nav-actions">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light theme"
-                    aria-pressed="false">
-                    <i class="fas fa-moon" aria-hidden="true"></i>
-                </button>
-                <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false"
-                    aria-controls="nav-menu">
-                    <span class="hamburger"></span>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <!-- Floating Particles -->
-        <div class="hero-particles">
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-        </div>
-
-        <!-- Glowing Orbs -->
-        <div class="hero-orb orb-1"></div>
-        <div class="hero-orb orb-2"></div>
-        <div class="hero-orb orb-3"></div>
-
-        <div class="hero-container">
-            <div class="hero-badge">
-                <span class="dot"></span>
-                Available for opportunities
-            </div>
-            <h1 class="hero-title">
-                <span class="name">I'm <span class="gradient-text">Shaqran Hussain</span></span>
-            </h1>
-            <p class="hero-subtitle">
-                <span class="typed-text" id="typed-text"></span><span class="cursor">|</span>
+    <a href="#home" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap">
+        <a class="logo" href="#home" aria-label="Shaqran Hussain home"
+          ><img src="/favicon.svg" width="56" height="56" alt=""
+        /></a>
+        <nav id="navigation">
+          <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a
+          ><a href="#research">Research</a><a href="#achievements">Achievements</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <a class="resume" href="/resume.pdf" download="Shaqran-Hussain.pdf"
+          >Resume <b data-icon="download"></b
+        ></a>
+        <button
+          id="menu"
+          aria-controls="navigation"
+          aria-expanded="false"
+          aria-label="Menu"
+          data-icon="menu"
+        ></button>
+      </div>
+    </header>
+    <main>
+      <section id="home">
+        <div class="wrap hero">
+          <div class="intro">
+            <div class="label">Open to full-time roles</div>
+            <h1>Shaqran<br /><span>Hussain</span></h1>
+            <p>
+              I’m looking for data analyst and machine learning engineering roles. I use Python, SQL and
+              Power BI to forecast demand, check data quality and build dashboards.
             </p>
-            <p class="hero-description">
-                I engineer production-grade desktop applications with custom ML models,
-                build AI-powered tools integrating LLMs, and create interactive data
-                dashboards that drive business decisions. OpenHack'25 Hackathon Winner
-                with a focus on Clean Architecture and performance optimization.
+            <div class="actions">
+              <a class="primary" href="#projects">Explore My Work <b data-icon="arrow"></b></a
+              ><a class="outline" href="#contact">Contact Me</a>
+            </div>
+            <div class="links"></div>
+          </div>
+          <div class="visual">
+            <canvas
+              id="core"
+              width="600"
+              height="600"
+              tabindex="0"
+              role="img"
+              aria-label="Interactive green 3D particle knot. Drag or use the arrow keys to rotate it."
+            ></canvas>
+          </div>
+        </div>
+      </section>
+      <section id="about">
+        <h2>About me</h2>
+        <div class="bio-nav" aria-label="Profile sections">
+          <a href="#bio">About me</a><a href="#education">Education</a
+          ><a href="#experience">Experience</a>
+        </div>
+        <div id="bio" class="columns bio-panel">
+          <div>
+            <div class="label">Hyderabad, Sindh, Pakistan</div>
+            <h3>
+              I’m Shaqran, a software engineering student working in data analytics and applied AI.
+            </h3>
+          </div>
+          <div>
+            <p>
+              I like questions I can test with data. Can a support team spot a ticket that landed in the
+              wrong queue? How does scoring change over the course of a PSL match? I use Python and SQL
+              to investigate, then build tools people can use to explore the answers.
             </p>
-            <div class="hero-tech">
-                <span class="tech-pill" data-tilt data-tilt-scale="1.05"><i class="fab fa-python"></i> Python</span>
-                <span class="tech-pill" data-tilt data-tilt-scale="1.05"><i class="fas fa-desktop"></i> PyQt6</span>
-                <span class="tech-pill" data-tilt data-tilt-scale="1.05"><i class="fas fa-brain"></i> ML / AI</span>
-                <span class="tech-pill" data-tilt data-tilt-scale="1.05"><i class="fas fa-chart-bar"></i> Data Science</span>
-                <span class="tech-pill" data-tilt data-tilt-scale="1.05"><i class="fas fa-flask"></i> Flask</span>
-                <span class="tech-pill" data-tilt data-tilt-scale="1.05"><i class="fas fa-database"></i> SQL</span>
-                <span class="tech-pill" data-tilt data-tilt-scale="1.05"><i class="fab fa-docker"></i> Docker</span>
-                <span class="tech-pill" data-tilt data-tilt-scale="1.05"><i class="fas fa-chart-pie"></i> Power BI</span>
-            </div>
-            <div class="hero-buttons">
-                <a href="#contact" class="btn btn-primary">
-                    <i class="fas fa-paper-plane"></i>
-                    Get in Touch
-                </a>
-                <a href="assets/documents/resume.pdf" class="btn btn-secondary" target="_blank">
-                    <i class="fas fa-arrow-down"></i>
-                    Download CV
-                </a>
-            </div>
-            <div class="hero-socials">
-                <a href="https://github.com/Shaqran92" target="_blank" class="social-link" aria-label="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/shaqranhussain01/" target="_blank" class="social-link"
-                    aria-label="LinkedIn">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-                <a href="https://wa.me/923269218057" target="_blank" class="social-link" aria-label="WhatsApp">
-                    <i class="fab fa-whatsapp"></i>
-                </a>
-                <a href="mailto:shaqran124@gmail.com" class="social-link" aria-label="Email">
-                    <i class="fas fa-envelope"></i>
-                </a>
-            </div>
+            <p>
+              For HelpDeskNet-50K, I built a tool that flags support tickets for review. At MUET
+              Hacktoberfest, I presented all three of Team EverGreen’s projects to the judges. We placed
+              second out of 54 teams.
+            </p>
+            <p>
+              I also enjoy teaching. I’ve led campus workshops, mentored students and written
+              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7530526557505990656/"
+                >The Data Analysis Handbook ↗</a
+              >
+              to help students get started with data.
+            </p>
+          </div>
         </div>
-    </section>
-
-    <!-- About Section - Bento Grid -->
-    <section id="about" class="about section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label"><i class="fas fa-user"></i> About Me</span>
-                <h2 class="section-title">Passionate Developer & <span class="gradient-text">Data Enthusiast</span></h2>
-            </div>
-            <div class="bento-grid">
-                <!-- Main About Card -->
-                <div class="bento-card bento-large" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.1">
-                    <div class="bento-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3>Who I Am</h3>
-                    <p>
-                        I'm a <span class="highlight">Software Engineering student</span> and
-                        <span class="highlight">OpenHack'25 Hackathon Winner</span> who specializes in
-                        building production-grade desktop applications with Python. My work spans
-                        custom ML models, AI-powered tools integrating LLMs, and interactive
-                        data dashboards.
-                    </p>
-                    <p>
-                        I've built a battery management system using <span class="highlight">Clean Architecture (DDD)</span>
-                        with custom ML algorithms (Arrhenius degradation, Z-score anomaly detection) and a
-                        hackathon-winning <span class="highlight">AI study assistant</span> with multi-provider
-                        fault tolerance. I believe in writing code that is well-architected, thoroughly
-                        tested, and production-ready.
-                    </p>
-                    <div class="bento-stats">
-                        <div class="bento-stat">
-                            <span class="number" data-count="20">0</span>+
-                            <span class="label">Projects</span>
-                        </div>
-                        <div class="bento-stat">
-                            <span class="number" data-count="30">0</span>+
-                            <span class="label">Technologies</span>
-                        </div>
-                        <div class="bento-stat">
-                            <span class="number" data-count="3">0</span>+
-                            <span class="label">Years</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Feature Cards -->
-                <div class="bento-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.15">
-                    <div class="bento-icon">
-                        <i class="fas fa-bolt"></i>
-                    </div>
-                    <h3>Clean Code</h3>
-                    <p>Writing code that is easy to read, test, and maintain.</p>
-                </div>
-
-                <div class="bento-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.15">
-                    <div class="bento-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3>Data-Driven</h3>
-                    <p>Using data analysis to make better decisions and solve problems.</p>
-                </div>
-
-                <div class="bento-card bento-wide" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.1">
-                    <div class="bento-icon">
-                        <i class="fas fa-rocket"></i>
-                    </div>
-                    <h3>Always Learning</h3>
-                    <p>Continuously improving my skills with new technologies and best practices.</p>
-                </div>
-            </div>
+        <div id="education" class="columns bio-panel">
+          <div>
+            <div class="label">Expected graduation – 2027</div>
+            <h3>Bachelor of Engineering in Computer Software Engineering</h3>
+            <h4>Mehran University of Engineering and Technology</h4>
+            <p>SZAB Campus – Khairpur Mirs, Sindh</p>
+            <p>
+              I lead a three-person final-year project at MUET. We’re studying whether software can flag
+              poor-quality brain MRI scans when there’s no clean image to compare them with.
+            </p>
+          </div>
+          <ol class="study-path" aria-label="Learning milestones">
+            <li>
+              <div class="label">2024 – Software fundamentals</div>
+              <h4>Visualizing CPU scheduling</h4>
+              <p>
+                I built a Java Swing simulator to compare how long processes wait under first-come,
+                first-served, round robin and priority scheduling.
+              </p>
+            </li>
+            <li>
+              <div class="label">2025 – Data analytics</div>
+              <h4>From raw data to dashboards</h4>
+              <p>
+                I used pandas to clean data and Power BI to build interactive reports. I also completed
+                Google’s Advanced Data Analytics Professional Certificate.
+              </p>
+            </li>
+            <li>
+              <div class="label">Final year – Applied AI</div>
+              <h4>Checking MRI image quality</h4>
+              <p>
+                I built simulations of motion, noise and uneven brightness. I also designed the quality
+                labels and the evaluation protocol, keeping each person’s scans in the same data split so
+                the model can’t learn from a patient it will see in testing.
+              </p>
+            </li>
+          </ol>
         </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label"><i class="fas fa-laptop-code"></i> Skills</span>
-                <h2 class="section-title">Technologies I <span class="gradient-text">Work With</span></h2>
+        <div id="experience" class="bio-panel">
+          <article>
+            <div class="label">Jul – Nov 2026</div>
+            <div>
+              <h3>Machine Learning Engineering Intern</h3>
+              <h4><img loading="lazy" width="44" height="44" alt="" src="/flyrank.svg" />FlyRank AI</h4>
+              <p>
+                I completed the Google Search Ranking &amp; Discoverability capstone as a machine
+                learning engineering intern. My work covered data preparation, embeddings, clustering and
+                search intent. The lead mentor accepted my capstone, and FlyRank recorded all three
+                components as accepted alongside 36 completed assignments.
+              </p>
+              <a href="https://internship.flyrank.ai/verify?id=FR-D8-DD823-093B7"
+                >Verify internship evaluation ↗</a
+              >
             </div>
-            <div class="skills-categories">
-                <!-- Python & Core Languages -->
-                <div class="skill-category" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.1">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon python">
-                            <i class="fab fa-python"></i>
-                        </div>
-                        <h3>Python &amp; Languages</h3>
-                        <span class="skill-level advanced">Advanced</span>
-                    </div>
-                    <div class="skill-tech-list">
-                        <span class="skill-tech"><i class="fab fa-python"></i> Python</span>
-                        <span class="skill-tech"><i class="fab fa-js-square"></i> JavaScript</span>
-                        <span class="skill-tech"><i class="fas fa-database"></i> SQL</span>
-                        <span class="skill-tech"><i class="fab fa-html5"></i> HTML5</span>
-                        <span class="skill-tech"><i class="fab fa-css3-alt"></i> CSS3</span>
-                        <span class="skill-tech"><i class="fab fa-java"></i> Java</span>
-                    </div>
-                </div>
-                <!-- Desktop Applications -->
-                <div class="skill-category" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.1">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon desktop">
-                            <i class="fas fa-desktop"></i>
-                        </div>
-                        <h3>Desktop Applications</h3>
-                        <span class="skill-level advanced">Advanced</span>
-                    </div>
-                    <div class="skill-tech-list">
-                        <span class="skill-tech">PyQt6</span>
-                        <span class="skill-tech">PyQt6-Charts</span>
-                        <span class="skill-tech">GUI Design</span>
-                        <span class="skill-tech">Multi-threading</span>
-                        <span class="skill-tech">PyInstaller</span>
-                        <span class="skill-tech">System Tray</span>
-                    </div>
-                </div>
-                <!-- AI & Machine Learning -->
-                <div class="skill-category" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.1">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon ai">
-                            <i class="fas fa-brain"></i>
-                        </div>
-                        <h3>AI &amp; Machine Learning</h3>
-                        <span class="skill-level intermediate">Intermediate</span>
-                    </div>
-                    <div class="skill-tech-list">
-                        <span class="skill-tech"><i class="fas fa-robot"></i> Gemini API</span>
-                        <span class="skill-tech"><i class="fas fa-robot"></i> OpenAI API</span>
-                        <span class="skill-tech">Custom ML Models</span>
-                        <span class="skill-tech">NLP / TF-IDF</span>
-                        <span class="skill-tech">Prompt Engineering</span>
-                        <span class="skill-tech">Scikit-learn</span>
-                        <span class="skill-tech">NumPy</span>
-                        <span class="skill-tech">Anomaly Detection</span>
-                    </div>
-                </div>
-                <!-- Data Science & Analytics -->
-                <div class="skill-category" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.1">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon data">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <h3>Data Science &amp; Analytics</h3>
-                        <span class="skill-level advanced">Advanced</span>
-                    </div>
-                    <div class="skill-tech-list">
-                        <span class="skill-tech">Pandas</span>
-                        <span class="skill-tech">Plotly</span>
-                        <span class="skill-tech">Matplotlib</span>
-                        <span class="skill-tech">Seaborn</span>
-                        <span class="skill-tech">Streamlit</span>
-                        <span class="skill-tech">Dash</span>
-                        <span class="skill-tech">EDA</span>
-                        <span class="skill-tech">Time Series</span>
-                    </div>
-                </div>
-                <!-- Web Development -->
-                <div class="skill-category" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.1">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon web">
-                            <i class="fas fa-globe"></i>
-                        </div>
-                        <h3>Web Development</h3>
-                        <span class="skill-level intermediate">Intermediate</span>
-                    </div>
-                    <div class="skill-tech-list">
-                        <span class="skill-tech"><i class="fas fa-flask"></i> Flask</span>
-                        <span class="skill-tech">SQLAlchemy</span>
-                        <span class="skill-tech">Jinja2</span>
-                        <span class="skill-tech">REST APIs</span>
-                        <span class="skill-tech">EmailJS</span>
-                        <span class="skill-tech">Canvas API</span>
-                        <span class="skill-tech">SEO</span>
-                    </div>
-                </div>
-                <!-- Databases -->
-                <div class="skill-category" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.1">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon db">
-                            <i class="fas fa-database"></i>
-                        </div>
-                        <h3>Databases</h3>
-                        <span class="skill-level intermediate">Intermediate</span>
-                    </div>
-                    <div class="skill-tech-list">
-                        <span class="skill-tech">SQLite</span>
-                        <span class="skill-tech">MySQL</span>
-                        <span class="skill-tech">AWS RDS</span>
-                        <span class="skill-tech">Database Design</span>
-                        <span class="skill-tech">ORM</span>
-                        <span class="skill-tech">Data Cleaning</span>
-                    </div>
-                </div>
-                <!-- Architecture & Design -->
-                <div class="skill-category" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.1">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon devops">
-                            <i class="fas fa-layer-group"></i>
-                        </div>
-                        <h3>Architecture &amp; DevOps</h3>
-                        <span class="skill-level intermediate">Intermediate</span>
-                    </div>
-                    <div class="skill-tech-list">
-                        <span class="skill-tech">Clean Architecture</span>
-                        <span class="skill-tech">DDD</span>
-                        <span class="skill-tech">OOP</span>
-                        <span class="skill-tech">MVC</span>
-                        <span class="skill-tech"><i class="fab fa-git-alt"></i> Git</span>
-                        <span class="skill-tech"><i class="fab fa-docker"></i> Docker</span>
-                    </div>
-                </div>
-                <!-- Business Intelligence -->
-                <div class="skill-category" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.1">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon bi">
-                            <i class="fas fa-chart-pie"></i>
-                        </div>
-                        <h3>Business Intelligence</h3>
-                        <span class="skill-level intermediate">Intermediate</span>
-                    </div>
-                    <div class="skill-tech-list">
-                        <span class="skill-tech">Power BI</span>
-                        <span class="skill-tech">DAX</span>
-                        <span class="skill-tech">Power Query</span>
-                        <span class="skill-tech">Excel Analytics</span>
-                        <span class="skill-tech">KPI Design</span>
-                        <span class="skill-tech">ETL</span>
-                    </div>
-                </div>
-                <!-- Automation & Testing -->
-                <div class="skill-category" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.1">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon automation">
-                            <i class="fas fa-cogs"></i>
-                        </div>
-                        <h3>Automation & Testing</h3>
-                        <span class="skill-level intermediate">Intermediate</span>
-                    </div>
-                    <div class="skill-tech-list">
-                        <span class="skill-tech"><i class="fas fa-spider"></i> Web Scraping</span>
-                        <span class="skill-tech">BeautifulSoup</span>
-                        <span class="skill-tech">Selenium</span>
-                        <span class="skill-tech">pytest</span>
-                        <span class="skill-tech">CI/CD</span>
-                        <span class="skill-tech">GitHub Actions</span>
-                    </div>
-                </div>
-                <!-- Developer Tools -->
-                <div class="skill-category" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.1">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon tools">
-                            <i class="fas fa-tools"></i>
-                        </div>
-                        <h3>Developer Tools</h3>
-                        <span class="skill-level advanced">Advanced</span>
-                    </div>
-                    <div class="skill-tech-list">
-                        <span class="skill-tech"><i class="fab fa-git-alt"></i> Git & GitHub</span>
-                        <span class="skill-tech">VS Code</span>
-                        <span class="skill-tech">PyCharm</span>
-                        <span class="skill-tech">Jupyter</span>
-                        <span class="skill-tech">Postman</span>
-                        <span class="skill-tech">Linux CLI</span>
-                    </div>
-                </div>
+          </article>
+          <article>
+            <div class="label">June 2026</div>
+            <div>
+              <h3>Data Analytics Job Simulation</h3>
+              <h4>
+                <img loading="lazy" width="44" height="44" alt="" src="/deloitte-au.ico" />Deloitte
+                Australia via Forage
+              </h4>
+              <p>
+                I completed Deloitte Australia’s virtual job simulation on June 7, 2026. The practical
+                assignments covered data analysis and forensic technology.
+              </p>
+              <a href="/deloitte.pdf">View certificate</a>
             </div>
+          </article>
+          <article>
+            <div class="label">Dec 2025 – Feb 2026</div>
+            <div>
+              <h3>Quality Assurance Intern</h3>
+              <h4>
+                <img loading="lazy" width="44" height="44" alt="" src="/99tech.png" />Ninety-Nine
+                Technologies
+              </h4>
+              <p>
+                I wrote and ran test cases, used AI to help draft tests and supported browser test
+                automation with Cypress.
+              </p>
+            </div>
+          </article>
+          <article>
+            <div class="label">Freelance</div>
+            <div>
+              <h3>Data Analyst &amp; Python Developer</h3>
+              <h4>
+                <img loading="lazy" width="44" height="44" alt="" src="/fiverr.svg" />Fiverr &amp;
+                independent projects
+              </h4>
+              <p>
+                I built Power BI dashboards, optimized SQL queries and automated spreadsheet cleanup. I
+                also developed desktop and web apps using PyQt6, Streamlit and Flask.
+              </p>
+            </div>
+          </article>
+          <article>
+            <div class="label">2023 – 2024</div>
+            <div>
+              <h3>Campus leadership</h3>
+              <h4>
+                <img loading="lazy" width="44" height="44" alt="" src="/gdg.png" />Google Developer
+                Student Clubs &amp; Google Developer Groups on Campus
+              </h4>
+              <p>
+                As technical lead in 2023, I ran workshops and mentored students. In 2024, I managed
+                social media for the campus developer community.
+              </p>
+            </div>
+          </article>
         </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="experience section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label"><i class="fas fa-briefcase"></i> Experience</span>
-                <h2 class="section-title">My Professional <span class="gradient-text">Journey</span></h2>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                        <div class="timeline-header">
-                            <div>
-                                <h3 class="timeline-title">Freelance Data Analyst & BI Developer</h3>
-                                <span class="timeline-company">Fiverr (fiverr.com/shaqran1)</span>
-                            </div>
-                            <span class="timeline-date">2025 — Present</span>
-                        </div>
-                        <p class="timeline-description">
-                            Providing professional data services including Python data analysis, Power BI dashboard development, SQL query optimization, and Excel/CSV data transformation for international clients.
-                        </p>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">Power BI</span>
-                            <span class="skill-tag">SQL</span>
-                            <span class="skill-tag">Excel</span>
-                            <span class="skill-tag">Data Cleaning</span>
-                            <span class="skill-tag">DAX</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                        <div class="timeline-header">
-                            <div>
-                                <h3 class="timeline-title">QA Prompt Engineer Intern</h3>
-                                <span class="timeline-company">99 Technologies</span>
-                            </div>
-                            <span class="timeline-date">Present</span>
-                        </div>
-                        <p class="timeline-description">
-                            Testing and optimizing AI prompts to ensure high-quality model responses.
-                            Developing structured evaluation frameworks for AI output quality,
-                            writing Python scripts for automated QA testing, and collaborating
-                            with the AI team to improve prompt-response accuracy.
-                        </p>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Prompt Engineering</span>
-                            <span class="skill-tag">QA Testing</span>
-                            <span class="skill-tag">AI/ML</span>
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">Automation</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                        <div class="timeline-header">
-                            <div>
-                                <h3 class="timeline-title">Freelance Python Developer</h3>
-                                <span class="timeline-company">Self-Employed</span>
-                            </div>
-                            <span class="timeline-date">Ongoing</span>
-                        </div>
-                        <p class="timeline-description">
-                            Building custom desktop applications, data dashboards, and automation
-                            tools for clients. Specializing in Python-based solutions including
-                            PyQt6 desktop apps, Streamlit/Dash dashboards, and Flask web applications.
-                        </p>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Desktop Apps</span>
-                            <span class="skill-tag">Data Dashboards</span>
-                            <span class="skill-tag">Web Apps</span>
-                            <span class="skill-tag">Automation</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                        <div class="timeline-header">
-                            <div>
-                                <h3 class="timeline-title">Technical Lead</h3>
-                                <span class="timeline-company">Google Developer Student Clubs (GDSC)</span>
-                            </div>
-                            <span class="timeline-date">2023</span>
-                        </div>
-                        <p class="timeline-description">
-                            Led technical workshops and mentored students on Python development,
-                            data analysis, and web technologies. Organized coding sessions,
-                            hackathon prep events, and community outreach programs for the
-                            university's developer community.
-                        </p>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Technical Leadership</span>
-                            <span class="skill-tag">Mentoring</span>
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">Community</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </section>
+      <section id="skills">
+        <h2>Skills &amp; technologies</h2>
+        <noscript>Python, SQL, Power BI, pandas, scikit-learn, FastAPI and PyQt6</noscript>
+        <div class="explorer">
+          <div id="domains"></div>
+          <div id="abilities" aria-live="polite"></div>
         </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education" class="education section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label"><i class="fas fa-graduation-cap"></i> Education</span>
-                <h2 class="section-title">Academic <span class="gradient-text">Background</span></h2>
-            </div>
-            <div class="education-card" data-tilt data-tilt-max="3" data-tilt-speed="400" data-tilt-glare
-                data-tilt-max-glare="0.1">
-                <div class="education-icon">
-                    <i class="fas fa-university"></i>
-                </div>
-                <div class="education-details">
-                    <div class="education-header">
-                        <h3>Bachelor of Software Engineering</h3>
-                        <span class="education-status">Currently Enrolled</span>
-                    </div>
-                    <div class="education-info">
-                        <span><i class="fas fa-building"></i> Mehran University of Engineering & Technology</span>
-                        <span><i class="fas fa-map-marker-alt"></i> SZAB Campus, Khairpur Mirs</span>
-                    </div>
-                    <p class="education-description">
-                        Pursuing an undergraduate degree in Software Engineering, focusing on modern software
-                        development practices, data structures, algorithms, and emerging technologies.
-                    </p>
-                    <div class="education-tags">
-                        <span class="skill-tag">Software Development</span>
-                        <span class="skill-tag">Data Structures</span>
-                        <span class="skill-tag">Algorithms</span>
-                        <span class="skill-tag">Database Systems</span>
-                    </div>
-                </div>
-            </div>
+      </section>
+      <section id="projects">
+        <div class="work-head">
+          <h2>Selected projects</h2>
         </div>
-    </section>
-
-    <!-- Achievements Section -->
-    <section id="achievements" class="achievements section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label"><i class="fas fa-trophy"></i> Achievements</span>
-                <h2 class="section-title">Awards & <span class="gradient-text">Recognition</span></h2>
-            </div>
-            <div class="achievements-grid">
-                <div class="achievement-card featured" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.15">
-                    <div class="achievement-badge">
-                        <i class="fas fa-trophy"></i>
-                    </div>
-                    <div class="achievement-content">
-                        <span class="achievement-type">Hackathon Winner</span>
-                        <h3 class="achievement-title">OpenHack'25</h3>
-                        <p class="achievement-description">
-                            Won first place at OpenHack25 hackathon with an AI-powered study assistant.
-                        </p>
-                        <div class="achievement-prize">
-                            <i class="fas fa-award"></i>
-                            <span>PKR 10,000 Prize</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="achievement-card" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                    <div class="achievement-badge" style="background: linear-gradient(135deg, #4285F4, #34A853);">
-                        <i class="fab fa-google"></i>
-                    </div>
-                    <div class="achievement-content">
-                        <span class="achievement-type">Google Developer Student Club</span>
-                        <h3 class="achievement-title">Technical Lead - GDSC</h3>
-                        <p class="achievement-description">
-                            Led technical workshops and mentored students at Google Developer Student Clubs.
-                        </p>
-                        <div class="achievement-prize"
-                            style="background: linear-gradient(135deg, rgba(66, 133, 244, 0.15), rgba(52, 168, 83, 0.05)); border-color: rgba(66, 133, 244, 0.3); color: #4285F4;">
-                            <i class="fas fa-calendar"></i>
-                            <span>2023</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="achievement-card" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                    <div class="achievement-badge" style="background: linear-gradient(135deg, #EA4335, #FBBC04);">
-                        <i class="fab fa-google"></i>
-                    </div>
-                    <div class="achievement-content">
-                        <span class="achievement-type">Google Developer Group on Campus</span>
-                        <h3 class="achievement-title">Social Media Manager - GDGoC</h3>
-                        <p class="achievement-description">
-                            Managing social media and community outreach for Google Developer Group on Campus.
-                        </p>
-                        <div class="achievement-prize"
-                            style="background: linear-gradient(135deg, rgba(234, 67, 53, 0.15), rgba(251, 188, 4, 0.05)); border-color: rgba(234, 67, 53, 0.3); color: #EA4335;">
-                            <i class="fas fa-calendar"></i>
-                            <span>2024</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <noscript
+          ><div class="fallback">
+            <h3>CityPulse AI</h3>
+            <p>
+              Taxi demand forecasting across 262 NYC zones. Test MAE was 4.25 pickups compared with 6.82
+              for the weekly baseline.
+            </p>
+            <a href="/citypulse-evaluation.csv">Evaluation data</a>
+            <h3>HelpDeskNet-50K</h3>
+            <p>Ticket classification with simulated label errors.</p>
+            <a href="https://github.com/Shaqran92/HelpDeskNet-50K">Source code</a>
+            <p><a href="https://github.com/Shaqran92">More projects on GitHub</a></p>
+          </div></noscript
+        >
+        <div class="filters" role="group" aria-label="Project categories"></div>
+        <div id="list" role="group" aria-label="Choose a project"></div>
+        <div class="feature">
+          <div id="preview"></div>
+          <div id="story" aria-live="off"></div>
         </div>
-    </section>
-
-    <!-- Certificates Section -->
-    <section id="certificates" class="certificates section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label"><i class="fas fa-certificate"></i> Certifications</span>
-                <h2 class="section-title">Professional <span class="gradient-text">Certificates</span></h2>
-            </div>
-            <div class="certificates-grid">
-                <div class="certificate-card" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                    <div class="certificate-icon">
-                        <img src="https://d3njjcbhbojbot.cloudfront.net/api/utilities/v1/imageproxy/https://coursera.s3.amazonaws.com/media/coursera-rebrand-logo-square.png"
-                            alt="Coursera" loading="lazy">
-                    </div>
-                    <div class="certificate-content">
-                        <h3>IBM Data Science</h3>
-                        <span class="certificate-issuer">IBM</span>
-                        <div class="certificate-actions">
-                            <a href="assets/certificates/Coursera 5BJPRC9ZY71B.pdf" target="_blank" class="btn btn-sm">
-                                <i class="fas fa-eye"></i> View
-                            </a>
-                            <a href="https://www.coursera.org/account/accomplishments/specialization/5BJPRC9ZY71B"
-                                target="_blank" class="btn btn-sm btn-outline">
-                                <i class="fas fa-external-link-alt"></i> Verify
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="certificate-card" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                    <div class="certificate-icon">
-                        <img src="https://d3njjcbhbojbot.cloudfront.net/api/utilities/v1/imageproxy/https://coursera.s3.amazonaws.com/media/coursera-rebrand-logo-square.png"
-                            alt="Coursera" loading="lazy">
-                    </div>
-                    <div class="certificate-content">
-                        <h3>Google Data Analytics</h3>
-                        <span class="certificate-issuer">Google</span>
-                        <div class="certificate-actions">
-                            <a href="assets/certificates/Coursera P8BEC52HJZK4.pdf" target="_blank" class="btn btn-sm">
-                                <i class="fas fa-eye"></i> View
-                            </a>
-                            <a href="https://www.coursera.org/account/accomplishments/specialization/P8BEC52HJZK4"
-                                target="_blank" class="btn btn-sm btn-outline">
-                                <i class="fas fa-external-link-alt"></i> Verify
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="certificate-card" data-tilt data-tilt-max="5" data-tilt-speed="400">
-                    <div class="certificate-icon">
-                        <img src="https://d3njjcbhbojbot.cloudfront.net/api/utilities/v1/imageproxy/https://coursera.s3.amazonaws.com/media/coursera-rebrand-logo-square.png"
-                            alt="Coursera" loading="lazy">
-                    </div>
-                    <div class="certificate-content">
-                        <h3>Google Advanced Data Analytics</h3>
-                        <span class="certificate-issuer">Google</span>
-                        <div class="certificate-actions">
-                            <a href="assets/certificates/Coursera WQJ9OPWO34LM.pdf" target="_blank" class="btn btn-sm">
-                                <i class="fas fa-eye"></i> View
-                            </a>
-                            <a href="https://www.coursera.org/account/accomplishments/specialization/WQJ9OPWO34LM"
-                                target="_blank" class="btn btn-sm btn-outline">
-                                <i class="fas fa-external-link-alt"></i> Verify
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </section>
+      <section id="research">
+        <h2>Research &amp; final-year project</h2>
+        <div class="columns">
+          <div>
+            <div class="label">NeuroQual-AI – MUET research in progress</div>
+            <h3>Can software spot a poor-quality brain MRI?</h3>
+            <p>
+              Our project began with a question about portable, ultra-low-field MRI. Could an operator
+              get a quick warning if movement blurred a scan or part of the brain fell outside the image?
+            </p>
+            <p>
+              We started with individual slices from conventional MRI scans. I simulated different image
+              defects and designed a scoring method that tracks how much structure, edge detail and
+              tissue contrast survive each change.
+            </p>
+            <p>
+              Our first ULF-QA prototype processed about 82 slices per second on a CPU. That measured
+              speed. To find out whether the predictions were useful, we needed to compare them with
+              decisions people made about real scans.
+            </p>
+            <a class="report" href="/neuroqual.html">Read the research report</a>
+          </div>
+          <div class="research-notes">
+            <h3>What we learned</h3>
+            <details open>
+              <summary>Where the model struggled</summary>
+              <p>
+                On simulated images, our residual neural network averaged 97.66% balanced accuracy across
+                three training runs. But when we isolated 89 cases of severe uneven brightness, it
+                flagged just 1, 26 and 33 cases across those runs. We now check each type of defect
+                separately.
+              </p>
+            </details>
+            <details>
+              <summary>Comparing predictions with human ratings</summary>
+              <p>
+                In a separate study, we used 25 image-quality measurements to predict whether a reader
+                had excluded an entire scan. We tested on 159 examinations from three sites left out of
+                training.
+              </p>
+              <p>
+                The model flagged 27 of the 54 scans readers excluded and correctly kept 93 of the 105
+                others. It missed half the exclusions, and performance varied by site.
+              </p>
+            </details>
+            <details>
+              <summary>What still needs testing</summary>
+              <p>
+                The two studies answer different questions. Detecting a simulated defect in one slice is
+                different from deciding whether an entire scan is usable. We still need expert
+                assessments of real ultra-low-field scans before we can judge how well our approach works
+                in that setting.
+              </p>
+            </details>
+            <details>
+              <summary>How I check experiments</summary>
+              <p>
+                For NeuroQual-AI, I compare results across training seeds and keep patient groups
+                separate. In the Phase 12.5 protocol we fixed the threshold before scoring held-out
+                sites.
+              </p>
+              <p>
+                For HelpDeskNet, I compared 18 configurations on validation data. The local test suite
+                recorded 150 passes. For CityPulse, I track monthly errors and compare each run with a
+                weekly baseline.
+              </p>
+              <p>
+                This portfolio includes automated checks for duplicate test groups, missing chart values,
+                broken local assets and the two published MAEs. A GitHub Actions workflow is configured
+                to run the checks and build on pushes and pull requests.
+              </p>
+              <a href="/citypulse-evaluation.csv" download>Download the evaluation data</a>
+            </details>
+            <details>
+              <summary>Other research interests</summary>
+              <p>
+                I’m also exploring how to check whether AI study assistants stay faithful to source
+                material, and how to reproduce and monitor machine learning experiments.
+              </p>
+            </details>
+          </div>
         </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label"><i class="fas fa-folder-open"></i> Projects</span>
-                <h2 class="section-title">Featured <span class="gradient-text">Work</span></h2>
-            </div>
-            <div class="projects-grid">
-                <!-- Hackathon Winning Project -->
-                <div class="project-card featured" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.15">
-                    <div class="project-badge">
-                        <i class="fas fa-trophy"></i> Hackathon Winner
-                    </div>
-                    <div class="project-image">
-                        <img src="assets/images/projects/edumind.png" alt="EduMind AI Study Assistant" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <h3>EduMind AI — Study Assistant</h3>
-                        <p>Hackathon-winning (1st place, OpenHack'25) AI study companion that transforms
-                            PDFs, DOCX, and YouTube videos into interactive flashcards, quizzes, and concept maps.
-                            Multi-provider AI (Gemini + OpenAI) with fault-tolerant offline NLP fallback using TF-IDF.</p>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">PyQt6</span>
-                            <span class="skill-tag">Gemini API</span>
-                            <span class="skill-tag">OpenAI</span>
-                            <span class="skill-tag">NetworkX</span>
-                            <span class="skill-tag">NLP</span>
-                            <span class="skill-tag">SQLite</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Shaqran92/Edu-Mind-AI-Study-Assistant" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> View Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Smart Battery Optimizer Pro v4.0 -->
-                <div class="project-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.15">
-                    <div class="project-badge" style="background: linear-gradient(135deg, #10b981, #059669);">
-                        <i class="fas fa-microchip"></i> AI-Powered
-                    </div>
-                    <div class="project-image">
-                        <img src="assets/images/projects/battery-optimizer.png" alt="Smart Battery Optimizer Pro" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <h3>Smart Battery Optimizer Pro v4.0</h3>
-                        <p>Enterprise-grade battery management system with custom ML algorithms built from scratch —
-                            Arrhenius degradation model, Z-score anomaly detection, and EMA smoothing. Clean Architecture (DDD)
-                            with 26 PyQt6 UI modules and 60% memory reduction from v3.0.</p>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">PyQt6</span>
-                            <span class="skill-tag">Custom ML</span>
-                            <span class="skill-tag">SQLite</span>
-                            <span class="skill-tag">DDD</span>
-                            <span class="skill-tag">Docker</span>
-                            <span class="skill-tag">PyInstaller</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Shaqran92" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> View Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- COVID-19 Analytics Dashboard -->
-                <div class="project-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.15">
-                    <div class="project-image">
-                        <img src="assets/images/projects/covid-dashboard.png" alt="COVID-19 Analytics Dashboard" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <h3>COVID-19 Analytics Dashboard</h3>
-                        <p>Interactive analytics dashboard processing millions of records across 200+ countries.
-                            Features choropleth world map, dual-axis trend charts, vaccination progress tracking,
-                            bubble scatter correlation analysis, and real-time KPI cards.</p>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">Dash</span>
-                            <span class="skill-tag">Plotly</span>
-                            <span class="skill-tag">Pandas</span>
-                            <span class="skill-tag">NumPy</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Shaqran92" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> View Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Pakistani Startup Funding Analysis -->
-                <div class="project-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.15">
-                    <div class="project-image">
-                        <img src="assets/images/projects/startup-analysis.png" alt="Pakistani Startup Funding Analysis" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <h3>Pakistani Startup Funding Analysis</h3>
-                        <p>Multi-view data application analyzing Pakistan's startup ecosystem with data normalization
-                            algorithms, investor drilldowns, sector-wise breakdowns, and interactive
-                            year-over-year funding trend visualizations.</p>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">Streamlit</span>
-                            <span class="skill-tag">Pandas</span>
-                            <span class="skill-tag">Matplotlib</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Shaqran92" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> View Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- E-Commerce Web Application -->
-                <div class="project-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.15">
-                    <div class="project-image">
-                        <img src="assets/images/projects/ecommerce.png" alt="E-Commerce Web Application" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <h3>NovaBuy — E-Commerce Platform</h3>
-                        <p>Full-stack e-commerce application with MVC architecture — secure authentication
-                            (password hashing), product catalog with search/sort/filter, cart management,
-                            checkout flow, and a 10-minute order cancellation window with JS countdown.</p>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">Flask</span>
-                            <span class="skill-tag">SQLAlchemy</span>
-                            <span class="skill-tag">Flask-Login</span>
-                            <span class="skill-tag">Jinja2</span>
-                            <span class="skill-tag">SQLite</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Shaqran92" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> View Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Brazilian E-Commerce Dashboard -->
-                <div class="project-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.15">
-                    <div class="project-image">
-                        <img src="assets/images/projects/brazilian-dashboard.png" alt="Brazilian E-Commerce Dashboard" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <h3>Brazilian E-Commerce Dashboard</h3>
-                        <p>Multi-section analytics dashboard connected to AWS RDS MySQL — executive overview,
-                            sales analysis, customer insights, delivery metrics, and review analysis.</p>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">Streamlit</span>
-                            <span class="skill-tag">Plotly</span>
-                            <span class="skill-tag">MySQL</span>
-                            <span class="skill-tag">AWS RDS</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Shaqran92" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> View Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Python Arcade -->
-                <div class="project-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.15">
-                    <div class="project-image">
-                        <img src="assets/images/projects/arcade.png" alt="Python Arcade - 22 Games" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <h3>Python Arcade — 22 Games</h3>
-                        <p>Browser-based arcade with 22 fully playable games — 11 canvas-rendered arcade titles
-                            (Snake, Tetris, Space Invaders) and 11 terminal-based text games. Zero dependencies,
-                            featuring custom game loops, collision detection, and AI opponents.</p>
-                        <div class="skill-tags">
-                            <span class="skill-tag">HTML5</span>
-                            <span class="skill-tag">CSS3</span>
-                            <span class="skill-tag">JavaScript</span>
-                            <span class="skill-tag">Canvas API</span>
-                            <span class="skill-tag">Game Logic</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Shaqran92" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> View Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Time Series Analysis -->
-                <div class="project-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.15">
-                    <div class="project-image">
-                        <img src="assets/images/projects/timeseries.png" alt="Google Stock Time Series Analysis" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <h3>Google Stock Time Series Analysis</h3>
-                        <p>Comprehensive case study on GOOG stock data (2004–2025) using ARIMA forecasting,
-                            ADF/KPSS stationarity tests, seasonal decomposition, and autocorrelation analysis
-                            with statistical validation metrics.</p>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">Pandas</span>
-                            <span class="skill-tag">Statsmodels</span>
-                            <span class="skill-tag">ARIMA</span>
-                            <span class="skill-tag">Jupyter</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Shaqran92" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> View Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Web Scraping -->
-                <div class="project-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.15">
-                    <div class="project-badge" style="background: linear-gradient(135deg, #f97316, #ea580c);">
-                        <i class="fas fa-spider"></i> Automation
-                    </div>
-                    <div class="project-image">
-                        <img src="assets/images/projects/edumind.png" alt="Web Scraping Project" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <h3>Smartprix Web Scraper</h3>
-                        <p>Automated data extraction pipeline scraping smartphone specifications from Smartprix.
-                            Handles pagination, anti-bot measures, and exports structured data for analysis.</p>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">BeautifulSoup</span>
-                            <span class="skill-tag">Selenium</span>
-                            <span class="skill-tag">Pandas</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Shaqran92" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> View Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Power BI Analytics Dashboards -->
-                <div class="project-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare
-                    data-tilt-max-glare="0.15">
-                    <div class="project-badge" style="background: linear-gradient(135deg, #F2C811, #E97627);">
-                        <i class="fas fa-chart-pie"></i> Business Intelligence
-                    </div>
-                    <div class="project-image">
-                        <img src="assets/images/projects/powerbi.png" alt="Power BI Analytics Dashboards" loading="lazy">
-                    </div>
-                    <div class="project-content">
-                        <h3>Power BI Analytics Dashboards</h3>
-                        <p>Suite of 4 interactive business intelligence dashboards — PSL Cricket Analytics,
-                            Pakistan E-Commerce Sales, Samsung Supply Chain Monitoring, and Weather Analytics.
-                            Features KPI tracking, DAX measures, and Power Query ETL pipelines.</p>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Power BI</span>
-                            <span class="skill-tag">DAX</span>
-                            <span class="skill-tag">Power Query</span>
-                            <span class="skill-tag">ETL</span>
-                            <span class="skill-tag">Data Modeling</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/Shaqran92" target="_blank" class="project-link">
-                                <i class="fab fa-github"></i> View Code
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="projects-cta">
-                <p>Explore more of my work on GitHub — always building something new!</p>
-                <a href="https://github.com/Shaqran92" target="_blank" class="btn btn-primary">
-                    <i class="fab fa-github fa-lg"></i>
-                    View GitHub Profile
-                </a>
-            </div>
+      </section>
+      <section id="achievements">
+        <h2>Honors &amp; awards</h2>
+        <div class="podium">
+          <article>
+            <div class="label">October 2025</div>
+            <strong>1st <small>place</small></strong>
+            <h3>OpenHack ’25</h3>
+            <p>
+              Our team won PKR 10,000 for <a href="#edumind">EduMind AI</a>, a study assistant that turns
+              notes into quizzes, flashcards and concept maps.
+            </p>
+            <a href="/openhack.pdf">View award</a>
+          </article>
+          <article>
+            <div class="label">October 2026</div>
+            <strong>2nd <small>of 54 teams</small></strong>
+            <h3>MUET Hacktoberfest</h3>
+            <p>
+              I built <a href="#helpdesknet">HelpDeskNet-50K</a> for Team EverGreen and presented all
+              three team projects to the judges at MUET Jamshoro.
+            </p>
+            <a href="/hacktober.pdf">View award</a>
+          </article>
+          <article>
+            <div class="label">September 2024</div>
+            <strong>3rd <small>place</small></strong>
+            <h3>GDGOC Tech Quiz</h3>
+            <p>
+              I placed third in a quiz on programming and emerging technology hosted by Google Developer
+              Groups on Campus.
+            </p>
+            <a href="https://www.linkedin.com/in/shaqranhussain01/">LinkedIn profile ↗</a>
+          </article>
         </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services" class="services section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label"><i class="fas fa-handshake"></i> Services</span>
-                <h2 class="section-title">Freelance <span class="gradient-text">Services</span></h2>
-                <p class="section-subtitle">Available for hire on Fiverr — transforming data into actionable insights</p>
-            </div>
-            <div class="services-grid">
-                <!-- Data Analysis -->
-                <div class="service-card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
-                    <div class="service-icon python">
-                        <i class="fab fa-python"></i>
-                    </div>
-                    <h3>Python Data Analysis</h3>
-                    <p>Professional data analysis, cleaning, and visualization using Python (Pandas, Matplotlib, Seaborn). I transform raw data into clear, actionable insights.</p>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Data Cleaning</span>
-                        <span class="skill-tag">Visualization</span>
-                        <span class="skill-tag">Pandas</span>
-                    </div>
-                    <a href="https://www.fiverr.com/shaqran1/perform-python-data-analysis-cleaning-and-visualization-professionally" target="_blank" class="btn btn-sm btn-service">
-                        View on Fiverr <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
-                <!-- SQL Queries -->
-                <div class="service-card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
-                    <div class="service-icon database">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <h3>SQL Queries & Reports</h3>
-                    <p>Expert SQL query writing, optimization, and error fixing. I create complex database reports and ensure your data operations run smoothly.</p>
-                    <div class="skill-tags">
-                        <span class="skill-tag">SQL</span>
-                        <span class="skill-tag">Optimization</span>
-                        <span class="skill-tag">Reports</span>
-                    </div>
-                    <a href="https://www.fiverr.com/shaqran1/write-sql-queries-fix-sql-errors-and-create-database-reports" target="_blank" class="btn btn-sm btn-service">
-                        View on Fiverr <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
-                <!-- Excel/CSV Cleaning -->
-                <div class="service-card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
-                    <div class="service-icon excel">
-                        <i class="fas fa-file-excel"></i>
-                    </div>
-                    <h3>Excel/CSV Transformation</h3>
-                    <p>Comprehensive data cleaning, formatting, organizing, and merging for Excel or CSV files. I make your messy data ready for analysis.</p>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Excel</span>
-                        <span class="skill-tag">Data Prep</span>
-                        <span class="skill-tag">Formatting</span>
-                    </div>
-                    <a href="https://www.fiverr.com/shaqran1/clean-format-organize-merge-and-transform-excel-or-csv-data" target="_blank" class="btn btn-sm btn-service">
-                        View on Fiverr <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
-                <!-- Power BI -->
-                <div class="service-card" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
-                    <div class="service-icon powerbi">
-                        <i class="fas fa-chart-bar"></i>
-                    </div>
-                    <h3>Power BI Dashboards</h3>
-                    <p>Professional Power BI dashboard development with DAX and interactive data visualizations. Turn your business data into compelling stories.</p>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Power BI</span>
-                        <span class="skill-tag">DAX</span>
-                        <span class="skill-tag">Dashboards</span>
-                    </div>
-                    <a href="https://www.fiverr.com/shaqran1/create-a-professional-power-bi-dashboard-reports-dax-and-data-visualiza" target="_blank" class="btn btn-sm btn-service">
-                        View on Fiverr <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="services-cta">
-                <a href="https://www.fiverr.com/shaqran1" target="_blank" class="btn btn-primary">
-                    <i class="fas fa-star"></i> View My Full Fiverr Profile
-                </a>
-            </div>
+        <div
+          id="certifications"
+          role="region"
+          aria-label="Certifications"
+          aria-roledescription="carousel"
+        >
+          <h2>Certifications</h2>
+          <noscript
+            ><div class="fallback">
+              <p><a href="/ml.pdf">Machine Learning</a></p>
+              <p><a href="/fluency.pdf">AI Fluency</a></p>
+              <p><a href="/deloitte.pdf">Deloitte</a></p>
+              <p><a href="/ibm.pdf">IBM Data Science</a></p>
+              <p><a href="/meta.pdf">Meta Python</a></p>
+              <p><a href="/advanced.pdf">Advanced Data Analytics</a></p>
+              <p><a href="/analytics.pdf">Data Analytics</a></p>
+            </div></noscript
+          >
+          <div id="issuers" role="group" aria-label="Choose a certificate"></div>
+          <div id="slides"></div>
         </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-label"><i class="fas fa-envelope"></i> Contact</span>
-                <h2 class="section-title">Let's Work <span class="gradient-text">Together</span></h2>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-text">
-                        <h3>Get in Touch</h3>
-                        <p>
-                            Have a project in mind or want to discuss opportunities?
-                            I'm always open to new ideas and collaborations. Feel free to reach out!
-                        </p>
-                    </div>
-                    <div class="contact-cards">
-                        <a href="mailto:shaqran124@gmail.com" class="contact-card" data-tilt data-tilt-max="5">
-                            <div class="contact-icon">
-                                <i class="fas fa-envelope"></i>
-                            </div>
-                            <div>
-                                <span class="contact-label">Email</span>
-                                <span class="contact-value">shaqran124@gmail.com</span>
-                            </div>
-                        </a>
-                        <a href="https://wa.me/923269218057" target="_blank" class="contact-card" data-tilt
-                            data-tilt-max="5">
-                            <div class="contact-icon whatsapp">
-                                <i class="fab fa-whatsapp"></i>
-                            </div>
-                            <div>
-                                <span class="contact-label">WhatsApp</span>
-                                <span class="contact-value">+92 326 9218057</span>
-                            </div>
-                        </a>
-                        <a href="https://www.linkedin.com/in/shaqranhussain01/" target="_blank" class="contact-card"
-                            data-tilt data-tilt-max="5">
-                            <div class="contact-icon linkedin">
-                                <i class="fab fa-linkedin-in"></i>
-                            </div>
-                            <div>
-                                <span class="contact-label">LinkedIn</span>
-                                <span class="contact-value">Shaqran Hussain</span>
-                            </div>
-                        </a>
-                        <a href="https://github.com/Shaqran92" target="_blank" class="contact-card" data-tilt
-                            data-tilt-max="5">
-                            <div class="contact-icon github">
-                                <i class="fab fa-github"></i>
-                            </div>
-                            <div>
-                                <span class="contact-label">GitHub</span>
-                                <span class="contact-value">Shaqran92</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-                <form class="contact-form" id="contact-form">
-                    <div class="form-group floating-label">
-                        <input type="text" id="from_name" name="from_name" placeholder=" " required>
-                        <label for="from_name">Your Name</label>
-                    </div>
-                    <div class="form-group floating-label">
-                        <input type="email" id="from_email" name="from_email" placeholder=" " required>
-                        <label for="from_email">Your Email</label>
-                    </div>
-                    <div class="form-group floating-label">
-                        <input type="text" id="subject" name="subject" placeholder=" " required>
-                        <label for="subject">Subject</label>
-                    </div>
-                    <div class="form-group floating-label">
-                        <textarea id="message" name="message" placeholder=" " required></textarea>
-                        <label for="message">Your Message</label>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-submit" style="width: 100%;">
-                        <i class="fas fa-paper-plane"></i>
-                        <span>Send Message</span>
-                    </button>
-                    <div class="form-status" id="form-status"></div>
-                </form>
-            </div>
+      </section>
+      <div id="offer"></div>
+      <section id="contact">
+        <h2>Let’s talk</h2>
+        <div class="columns">
+          <div>
+            <h3>Have a project or role in mind?</h3>
+            <p id="location">Hyderabad, Sindh, Pakistan</p>
+            <a id="email" href="mailto:shaqran124@gmail.com">shaqran124@gmail.com</a>
+            <div class="links"></div>
+          </div>
+          <form method="post">
+            <p class="required-note">
+              All fields are required. If sending fails, open your draft in your email app.
+            </p>
+            <label>Name *<input name="from_name" required autocomplete="name" /></label
+            ><label>Email *<input type="email" name="from_email" required autocomplete="email" /></label
+            ><label>Subject *<input name="subject" required /></label
+            ><label>Message *<textarea rows="4" name="message" required></textarea></label
+            ><button class="primary">Send message</button><output role="status"></output>
+          </form>
         </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-glow"></div>
-        <div class="container">
-            <!-- Main Footer Content -->
-            <div class="footer-main">
-                <div class="footer-brand">
-                    <a href="#home" class="footer-logo">
-                        <span class="logo-text">SH</span>
-                    </a>
-                    <h3 class="footer-name">Shaqran Hussain</h3>
-                    <p class="footer-tagline">Python Developer • AI Engineer • Data Analyst</p>
-                </div>
-
-                <!-- Quick Links -->
-                <div class="footer-nav">
-                    <h4>Quick Links</h4>
-                    <div class="footer-links">
-                        <a href="#about">About</a>
-                        <a href="#skills">Skills</a>
-                        <a href="#experience">Experience</a>
-                        <a href="#education">Education</a>
-                        <a href="#achievements">Achievements</a>
-                        <a href="#certificates">Certificates</a>
-                        <a href="#projects">Projects</a>
-                        <a href="#services">Services</a>
-                        <a href="#contact">Contact</a>
-                    </div>
-                </div>
-
-                <!-- Contact Info -->
-                <div class="footer-contact">
-                    <h4>Get in Touch</h4>
-                    <a href="mailto:shaqran124@gmail.com" class="footer-email">
-                        <i class="fas fa-envelope"></i> shaqran124@gmail.com
-                    </a>
-                    <a href="https://wa.me/923269218057" class="footer-phone">
-                        <i class="fab fa-whatsapp"></i> +92 326 9218057
-                    </a>
-                </div>
-            </div>
-
-            <!-- Social Icons -->
-            <div class="footer-socials">
-                <a href="https://github.com/Shaqran92" target="_blank" aria-label="GitHub" class="footer-social">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/shaqranhussain01/" target="_blank" aria-label="LinkedIn"
-                    class="footer-social">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-                <a href="https://wa.me/923269218057" target="_blank" aria-label="WhatsApp" class="footer-social">
-                    <i class="fab fa-whatsapp"></i>
-                </a>
-                <a href="mailto:shaqran124@gmail.com" aria-label="Email" class="footer-social">
-                    <i class="fas fa-envelope"></i>
-                </a>
-            </div>
-
-            <!-- Bottom Bar -->
-            <div class="footer-bottom">
-                <p>&copy; <span id="current-year"></span> Shaqran Hussain. All rights reserved.</p>
-                <p class="footer-made">Made with <i class="fas fa-heart"></i> & <i class="fas fa-coffee"></i></p>
-            </div>
-        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      © 2026 Shaqran Hussain
+      <div class="links"></div>
+      <a class="to-top" href="#home" aria-label="Back to top"
+        ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12 12 5l7 7M12 5v15" /></svg
+      ></a>
     </footer>
-
-    <!-- Back to Top Button -->
-    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <!-- Sticky Mobile CTA -->
-    <a href="#contact" class="mobile-cta" aria-label="Contact Me">
-        <i class="fas fa-envelope"></i>
-        <span>Let's Talk</span>
-    </a>
-
-    <!-- Dynamic Year -->
-    <script>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
-
-    <!-- Vanilla Tilt JS for 3D Tilt Effect -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
-
-    <!-- EmailJS SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-    <!-- Custom JS -->
-    <script src="assets/js/script.js"></script>
-</body>
-
+    <dialog id="viewer" aria-labelledby="viewer-title">
+      <header>
+        <h3 id="viewer-title"></h3>
+        <button aria-label="Close preview" autofocus>×</button>
+      </header>
+      <div class="viewer-body"></div>
+      <a class="viewer-link"></a>
+    </dialog>
+  </body>
 </html>
