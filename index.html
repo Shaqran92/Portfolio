@@ -418,16 +418,19 @@
             <a id="email" href="mailto:shaqran124@gmail.com">shaqran124@gmail.com</a>
             <div class="links"></div>
           </div>
-          <form method="post">
-            <p class="required-note">
-              All fields are required. If sending fails, open your draft in your email app.
-            </p>
-            <label>Name *<input name="from_name" required autocomplete="name" /></label
-            ><label>Email *<input type="email" name="from_email" required autocomplete="email" /></label
-            ><label>Subject *<input name="subject" required /></label
-            ><label>Message *<textarea rows="4" name="message" required></textarea></label
-            ><button class="primary">Send message</button><output role="status"></output>
-          </form>
+          <template id="contact-form">
+            <form method="post">
+              <p class="required-note">
+                All fields are required. If sending fails, open your draft in your email app.
+              </p>
+              <label>Name *<input name="from_name" required autocomplete="name" /></label
+              ><label
+                >Email *<input type="email" name="from_email" required autocomplete="email" /></label
+              ><label>Subject *<input name="subject" required /></label
+              ><label>Message *<textarea rows="4" name="message" required></textarea></label
+              ><button class="primary">Send message</button><output role="status"></output>
+            </form>
+          </template>
         </div>
       </section>
     </main>

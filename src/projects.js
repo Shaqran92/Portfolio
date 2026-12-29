@@ -57,44 +57,48 @@ function show(index, manual = false, filterDirection = 0) {
   if (source) source.dataset.project = id
   preview.className = id
   if (id === 'citypulse') {
-    preview.innerHTML =
-      '<figure class="demand"><figcaption>Observed vs forecast pickups</figcaption><p>Hourly averages – Nov–Dec 2025, NYC</p><div class="keys">Observed <span>LightGBM forecast</span></div><div class="bars" aria-hidden="true"></div><label>Zone <select aria-label="CityPulse neighborhood">' +
-      Object.keys(zones)
-        .map((n) => '<option>' + n + '</option>')
-        .join('') +
-      '</select></label><label>Hour <input aria-label="Hour in New York" type="range" min="0" max="23" value="18"></label><output></output><p>Historical test data. Prediction intervals were not recorded for demand.</p></figure>'
-    const slider = preview.querySelector('input'),
-      zone = preview.querySelector('select')
-    function refresh() {
-      const data = zones[zone.value],
-        hour = Number(slider.value)
-      const max = Math.max(...data.flat())
-      preview.querySelector('.bars').innerHTML = data
-        .map(
-          ([a, b], i) =>
-            '<div class="' +
-            (i === hour ? 'chosen' : '') +
-            '"><i style="height:' +
-            (100 * a) / max +
-            '%"></i><i style="height:' +
-            (100 * b) / max +
-            '%"></i></div>',
-        )
-        .join('')
-      const [a, b, c] = data[hour]
-      const time = slider.value.padStart(2, '0') + ':00'
-      slider.setAttribute('aria-valuetext', time + ' New York time')
-      preview.querySelector('output').textContent =
-        time + ' – Observed ' + a + ' / Forecast ' + b + ' / Prior week ' + c
-    }
-    slider.oninput = zone.onchange = refresh
-    refresh()
+    if (chartObserver) preview.replaceChildren()
+    else renderChart()
   } else {
     preview.innerHTML = image
       ? `<a href="/${image}" aria-label="Open ${name} preview – ${heading}"><img loading="lazy" src="/${image}" alt="${name} – ${heading}"></a>`
       : `<div aria-hidden="true">${illustrations[id]}</div>`
   }
   finish(feature)
+}
+function renderChart() {
+  preview.innerHTML =
+    '<figure class="demand"><figcaption>Observed vs forecast pickups</figcaption><p>Hourly averages – Nov–Dec 2025, NYC</p><div class="keys">Observed <span>LightGBM forecast</span></div><div class="bars" aria-hidden="true"></div><label>Zone <select aria-label="CityPulse neighborhood">' +
+    Object.keys(zones)
+      .map((n) => '<option>' + n + '</option>')
+      .join('') +
+    '</select></label><label>Hour <input aria-label="Hour in New York" type="range" min="0" max="23" value="18"></label><output></output><p>Historical test data. Prediction intervals were not recorded for demand.</p></figure>'
+  const slider = preview.querySelector('input'),
+    zone = preview.querySelector('select')
+  function refresh() {
+    const data = zones[zone.value],
+      hour = Number(slider.value)
+    const max = Math.max(...data.flat())
+    preview.querySelector('.bars').innerHTML = data
+      .map(
+        ([a, b], i) =>
+          '<div class="' +
+          (i === hour ? 'chosen' : '') +
+          '"><i style="height:' +
+          (100 * a) / max +
+          '%"></i><i style="height:' +
+          (100 * b) / max +
+          '%"></i></div>',
+      )
+      .join('')
+    const [a, b, c] = data[hour]
+    const time = slider.value.padStart(2, '0') + ':00'
+    slider.setAttribute('aria-valuetext', time + ' New York time')
+    preview.querySelector('output').textContent =
+      time + ' – Observed ' + a + ' / Forecast ' + b + ' / Prior week ' + c
+  }
+  slider.oninput = zone.onchange = refresh
+  refresh()
 }
 let activeFilter
 function filter(n, selected) {
@@ -145,6 +149,27 @@ function openProject() {
   filter(featured.includes(project) ? 0 : 1, project)
   $('#projects').scrollIntoView()
   return true
+}
+// The range input and select can force the entire offscreen project into
+// the initial layout. Prepare them before scrolling or tabbing into the card.
+let chartObserver
+const section = $('#projects')
+function prepareChart() {
+  if (!chartObserver) return
+  chartObserver.disconnect()
+  chartObserver = null
+  section.removeEventListener('focusin', prepareChart)
+  if (preview.classList.contains('citypulse')) renderChart()
+}
+if (!location.hash || location.hash === '#home') {
+  chartObserver = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) prepareChart()
+    },
+    { rootMargin: '900px 0px' },
+  )
+  chartObserver.observe(section)
+  section.addEventListener('focusin', prepareChart)
 }
 if (!openProject()) filter(0)
 addEventListener('hashchange', openProject)

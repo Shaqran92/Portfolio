@@ -1,6 +1,27 @@
 import { profile } from './content.js'
 const select = (query) => document.querySelector(query)
-const contact = select('form')
+// Mount the real form once, before it can receive focus or a service inquiry.
+const template = select('#contact-form')
+const contact = template.content.querySelector('form')
+const section = select('#contact')
+const observer = new IntersectionObserver(
+  ([entry]) => {
+    if (entry.isIntersecting) mountForm()
+  },
+  { rootMargin: '900px 0px' },
+)
+function mountForm() {
+  if (contact.isConnected) return
+  observer.disconnect()
+  template.replaceWith(contact)
+  section.removeEventListener('focusin', mountForm)
+}
+if (location.hash === '#contact') mountForm()
+else {
+  observer.observe(section)
+  section.addEventListener('focusin', mountForm)
+}
+
 const fields = [...contact.querySelectorAll('[required]')]
 const hints = [
   'Enter your name.',
@@ -33,7 +54,7 @@ draft.textContent = 'Open in your email app'
 draft.className = 'draft'
 contact.querySelector('button').after(draft)
 function updateDraft() {
-  const [name, email, title, body] = fields.map(field => field.value)
+  const [name, email, title, body] = fields.map((field) => field.value)
   draft.href =
     'mailto:' +
     profile.email +
@@ -90,11 +111,12 @@ contact.onsubmit = async (event) => {
 }
 
 // Preserve a visitor's own subject when switching between service inquiries.
-const subject = select('input[name=subject]')
+const subject = contact.querySelector('input[name=subject]')
 let suggestedSubject = ''
 export function wireServices() {
   document.querySelectorAll('.service-card').forEach((card) => {
     card.querySelector('a').onclick = () => {
+      mountForm()
       if (!subject.value.trim() || subject.value === suggestedSubject) {
         suggestedSubject = card.querySelector('h3').textContent + ' project'
         subject.value = suggestedSubject
