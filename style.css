@@ -284,12 +284,7 @@ button[aria-pressed='true'] {
 #abilities p {
   margin-top: 6px;
 }
-#abilities > div,
-#story > div,
-#preview > div,
-#preview > a {
-  animation: rise 0.32s both;
-}
+
 .filters {
   gap: 9px;
   flex-wrap: wrap;
@@ -487,12 +482,7 @@ footer {
   flex-wrap: wrap;
   border-top: 1px solid var(--line);
 }
-@keyframes rise {
-  from {
-    transform: translateY(15px);
-    opacity: 0;
-  }
-}
+
 @media (max-width: 1050px) {
   #menu {
     display: grid;

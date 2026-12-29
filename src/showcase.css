@@ -243,7 +243,6 @@ li:nth-child(3n) .skill-icon {
   display: none;
 }
 .bio-panel {
-  animation: rise 0.4s both;
   scroll-margin-top: 175px;
 }
 .bio-panel h4 {
@@ -349,11 +348,7 @@ li:nth-child(3n) .skill-icon {
 .study-path a {
   font-size: 14px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bio-panel {
-    animation: none;
-  }
-}
+
 #slides article[hidden] {
   display: none;
 }

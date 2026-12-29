@@ -1,10 +1,11 @@
+import { beginSwitch } from './transitions.js'
 import { projectPath } from './paths.js'
 import { showcase } from './rail.js'
 import { projectNotes } from './notes.js'
 import { profile, projects, categories } from './content.js'
 import { zones } from './zones.js'
 const $ = (s) => document.querySelector(s)
-const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const feature = $('.feature')
 const featured = ['citypulse', 'edumind', 'helpdesknet', 'psl', 'mri', 'skypulse'].map((id) =>
   projects.find((p) => p.id === id),
 )
@@ -34,8 +35,8 @@ let subset = featured,
 function select(container, n) {
   Array.from(container.children).forEach((b, i) => b.setAttribute('aria-pressed', i === n))
 }
-function show(index, manual = false) {
-  const before = current
+function show(index, manual = false, filterDirection = 0) {
+  const finish = beginSwitch(feature, manual ? index - current : filterDirection)
   current = (index + subset.length) % subset.length
   const { id, name, tools, heading, problem, solution, outcome, image, repo, link } = subset[current]
   if (manual) {
@@ -93,25 +94,19 @@ function show(index, manual = false) {
       ? `<a href="/${image}" aria-label="Open ${name} preview – ${heading}"><img loading="lazy" src="/${image}" alt="${name} – ${heading}"></a>`
       : `<div aria-hidden="true">${illustrations[id]}</div>`
   }
-  if (!motion.matches && manual && preview.animate)
-    for (const el of [preview, story]) {
-      el.animate(
-        [
-          { transform: 'translateX(' + (index < before ? -92 : 92) + 'px)', opacity: 0.15 },
-          { transform: 'translateX(0)', opacity: 1 },
-        ],
-        { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' },
-      )
-    }
+  finish(feature)
 }
+let activeFilter
 function filter(n, selected) {
+  const direction = n - activeFilter
+  activeFilter = n
   select($('.filters'), n)
   subset = n === 0 ? featured : n === 1 ? projects : projects.filter((p) => p.groups.includes(n - 1))
   projectStrip.titles(
     subset.map(({ name }) => name),
     show,
   )
-  show(selected ? subset.indexOf(selected) : 0)
+  show(selected ? subset.indexOf(selected) : 0, false, direction)
 }
 ;['Featured', ...categories].forEach((label, n) => {
   const b = document.createElement('button')

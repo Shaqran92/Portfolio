@@ -1,3 +1,4 @@
+import { beginSwitch } from './transitions.js'
 import { showcase } from './rail.js'
 const $ = (selector) => document.querySelector(selector)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -98,7 +99,7 @@ tabs.forEach((tab, i) => {
   tab.addEventListener('click', (event) => {
     event.preventDefault()
     history.replaceState(null, '', tab.hash)
-    setBio(i)
+    setBio(i,true)
   })
   tab.onkeydown = (event) => {
     const n = tabs.length
@@ -109,12 +110,17 @@ tabs.forEach((tab, i) => {
     tabs[dest].focus()
   }
 })
-function setBio(selected) {
+let selectedBio
+function setBio(selected, animate = false) {
+  if (selected === selectedBio) return
+  const finish = beginSwitch(animate && panels[selectedBio], selected - selectedBio)
+  selectedBio = selected
   tabs.forEach((tab, i) => {
     tab.tabIndex = i === selected ? 0 : -1
     tab.setAttribute('aria-selected', i === selected)
     panels[i].hidden = i !== selected
   })
+  finish(panels[selected])
 }
 function syncBio() {
   const i = tabs.findIndex((tab) => tab.hash === location.hash)

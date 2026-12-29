@@ -1,3 +1,4 @@
+import { beginSwitch } from './src/transitions.js'
 import './src/showcase.css'
 import { skillTiles } from './src/showcase.js'
 import { profile, skills, levels } from './src/content.js'
@@ -99,7 +100,11 @@ const evidence = [
   ['brazil', 'MySQL reporting for Brazilian commerce'],
   ['edumind', 'PyQt6 and SQLite in EduMind'],
 ]
+let selectedSkill
 function showSkill(index) {
+  if (selectedSkill === index) return
+  const finish = beginSwitch($('#abilities'), index - selectedSkill)
+  selectedSkill = index
   const domains = $('#domains')
   mark(domains, index)
   if (domains.dataset.ready)
@@ -113,6 +118,7 @@ function showSkill(index) {
   const [name, ...groups] = skills[index]
   $('#abilities').innerHTML =
     `<div><h3>${name}</h3><p class="evidence"><a href="#${evidence[index][0]}">${evidence[index][1]}</a></p>${groups.map((group, i) => (group ? `<h4>${levels[i]}</h4>${skillTiles(group)}` : '')).join('')}</div>`
+  finish($('#abilities'))
 }
 buttons(
   $('#domains'),
@@ -132,10 +138,10 @@ const observer = new IntersectionObserver((entries) => {
         ],
         { duration: 580, easing: 'ease-out' },
       )
-    observer.unobserve(entry.target)
+    if (!entry.target.matches('.feature,.explorer')) observer.unobserve(entry.target)
   }
 })
 document
-  .querySelectorAll('h2,.columns,.feature,.service-card,.explorer,.podium article')
+  .querySelectorAll('h2,.columns:not(.bio-panel),.feature,.service-card,.explorer,.podium article')
   .forEach((el) => observer.observe(el))
 import './src/viewer.js'
