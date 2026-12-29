@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://www.shaqranhussain.dev/sitemap.xml
+Sitemap: https://shaqranhussain.dev/sitemap.xml
