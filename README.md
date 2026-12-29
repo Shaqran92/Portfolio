@@ -1,77 +1,35 @@
-# 🚀 Shaqran Hussain - Portfolio Website
+# Shaqran Hussain – Portfolio
 
-A modern, responsive portfolio website showcasing my skills as a Python Developer, QA Prompt Engineer, and Data Analyst.
+A responsive portfolio for Python development, data analysis and applied machine learning. The site includes a WebGL particle sculpture, interactive project comparisons, a research report and a certificate viewer.
 
-![Portfolio Preview](assets/images/og-image.png)
+![Portfolio preview](public/share.png)
 
-## ✨ Features
+## Local development
 
-- **Modern Design** - Dark/Light mode with glassmorphism effects
-- **Responsive** - Works on all devices (desktop, tablet, mobile)
-- **Animated** - Smooth scroll animations, 3D tilt effects, typing animation
-- **SEO Optimized** - Meta tags, JSON-LD structured data, sitemap
-- **Contact Form** - Integrated with Web3Forms for email notifications
-- **Premium Loading** - Animated loader with percentage counter
+Use Node.js 22.12 or newer and npm. Run these commands from the repository root.
 
-## 🛠️ Tech Stack
-
-- **HTML5** - Semantic markup
-- **CSS3** - Custom properties, Grid, Flexbox, animations
-- **JavaScript** - Vanilla JS with modern ES6+ features
-- **Libraries** - VanillaTilt.js for 3D effects
-
-## 📁 Project Structure
-
-```
-Portfolio/
-├── index.html          # Main page
-├── 404.html            # Error page
-├── robots.txt          # SEO
-├── sitemap.xml         # SEO
-└── assets/
-    ├── css/
-    │   └── styles.css  # All styles
-    ├── js/
-    │   └── script.js   # All scripts
-    ├── images/
-    │   ├── favicon.png
-    │   ├── og-image.png
-    │   └── profile.jpg
-    ├── certificates/   # PDF certificates
-    └── documents/
-        └── resume.pdf
+```sh
+npm ci
+npm run dev
 ```
 
-## 🚀 Getting Started
+## Tests and production preview
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Shaqran92/portfolio.git
-   ```
+```sh
+npm test
+npm run build
+npm run preview
+```
 
-2. **Open in browser**
-   ```bash
-   # Simply open index.html in your browser
-   # Or use a local server:
-   npx serve .
-   ```
+Deploy the generated `dist/` directory. The Vite build inserts the services markup and bundles the application. The nested `Portfolio/` directory contains an earlier version of the site.
 
-3. **Deploy** 
-   - GitHub Pages: Push to `main` branch and enable Pages
-   - Netlify: Drag & drop the folder
-   - Vercel: Connect your GitHub repo
+## Content
 
-## 📫 Contact
+- Edit the profile, skills and project descriptions in `src/content.js` and project evidence in `src/notes.js`.
+- Put public documents, images and evaluation downloads in `public/`.
+- Read the [NeuroQual-AI research report](public/neuroqual.html).
+- Recalculate the CityPulse test errors with `python public/evaluate.py public/citypulse-evaluation.csv`. The script requires only the Python standard library.
 
-- **Email**: shaqran124@gmail.com
-- **LinkedIn**: [Shaqran Hussain](https://www.linkedin.com/in/shaqranhussain01/)
-- **GitHub**: [Shaqran92](https://github.com/Shaqran92)
-- **WhatsApp**: +92 326 9218057
+## Before publishing
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-⭐ If you found this helpful, please give it a star!
+Verify the canonical domain, HTTPS, sitemap and social preview links. The contact form uses EmailJS and includes a mail app fallback. Confirm the EmailJS provider connection and delivery before relying on form submissions.
