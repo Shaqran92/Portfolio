@@ -1,0 +1,7 @@
+{
+  "buildCommand": "npm run build && npm run check:seo",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true }
+  ]
+}

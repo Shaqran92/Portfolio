@@ -21,7 +21,7 @@ npm run build
 npm run preview
 ```
 
-Deploy the generated `dist/` directory. The Vite build inserts the services markup and bundles the application. The nested `Portfolio/` directory contains an earlier version of the site.
+Deploy the generated `dist/` directory. The Vite build inserts the services markup and bundles the application.
 
 ## Content
 
@@ -29,6 +29,12 @@ Deploy the generated `dist/` directory. The Vite build inserts the services mark
 - Put public documents, images and evaluation downloads in `public/`.
 - Read the [NeuroQual-AI research report](public/neuroqual.html).
 - Recalculate the CityPulse test errors with `python public/evaluate.py public/citypulse-evaluation.csv`. The script requires only the Python standard library.
+
+## Search and sharing
+
+Vercel builds use VERCEL_PROJECT_PRODUCTION_URL for the homepage, project pages, research report, canonical links, structured data and sitemap. Vercel previews and local builds without a public origin request no indexing. For another host, set SITE_URL to its HTTPS origin at build time. Publish only dist/.
+
+Run npm run check:seo after building to check all generated pages, share metadata, sitemap entries and internal links. The project directory and HTML pages are generated from src/content.js, src/paths.js and scripts/seo.js. The paths are permanent, so keep existing slugs when editing names.
 
 ## Before publishing
 
