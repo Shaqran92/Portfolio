@@ -1,3 +1,4 @@
+import { projectPath } from './paths.js'
 import { showcase } from './rail.js'
 import { projectNotes } from './notes.js'
 import { profile, projects, categories } from './content.js'
@@ -49,8 +50,9 @@ function show(index, manual = false) {
    .map((tool) => '<span>' + tool + '</span>')
    .join('')}</div>
  <details><summary>Methods &amp; evidence</summary><p>${solution}</p><p>${outcome}</p>${projectNotes(id)}</details>
+ <a class="write-up" href="${projectPath(id)}">${id === 'mri' ? 'Read research report' : 'Read project write-up'}</a>
  ${repo ? `<a href="${profile.github}/${repo}">View repository</a>` : link ? `<a href="${link}">View project update</a>` : ''}</div>`
-  const source = story.querySelector(':scope > div > a')
+  const source = story.querySelector(':scope > div > a:not(.write-up)')
   if (source) source.dataset.project = id
   preview.className = id
   if (id === 'citypulse') {
@@ -105,7 +107,10 @@ function show(index, manual = false) {
 function filter(n, selected) {
   select($('.filters'), n)
   subset = n === 0 ? featured : n === 1 ? projects : projects.filter((p) => p.groups.includes(n - 1))
-  projectStrip.titles(subset.map(({ name }) => name), show)
+  projectStrip.titles(
+    subset.map(({ name }) => name),
+    show,
+  )
   show(selected ? subset.indexOf(selected) : 0)
 }
 ;['Featured', ...categories].forEach((label, n) => {

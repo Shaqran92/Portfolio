@@ -426,7 +426,6 @@ form output {
   }
 }
 
-
 form .draft {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -434,7 +433,9 @@ form .draft {
   overflow-wrap: anywhere;
 }
 @media (hover: hover) and (pointer: fine) {
-  #list.moving:hover .titles { animation-play-state: paused; }
+  #list.moving:hover .titles {
+    animation-play-state: paused;
+  }
 }
 #projects #list:not(.moving) .titles,
 #projects #list:not(.moving) .titles > div {
@@ -449,4 +450,36 @@ form .draft {
   overflow-wrap: anywhere;
   font-size: clamp(16px, 1.43vw, 21px);
   padding: 10px 0;
+}
+#story .write-up {
+  margin-right: 1.25rem;
+}
+.case-index {
+  margin-top: 24px;
+}
+.case-index summary {
+  padding: 8px 0;
+  font-size: 18px;
+}
+.case-index ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+}
+.case-index li {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.case-index a {
+  color: var(--brand);
+  font-weight: 700;
+}
+.case-index a:hover {
+  text-decoration: underline;
+}
+.case-index p {
+  margin: 4px 0 0;
+  font-size: 15px;
 }

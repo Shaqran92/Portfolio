@@ -1,18 +1,44 @@
-import { readFileSync } from 'node:fs'
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
+import { seoPages, siteOrigin } from './scripts/seo.js'
+import { dirname, join } from 'node:path'
+
+const origin = siteOrigin(process.env)
+const seo = seoPages(origin, process.env.VERCEL_ENV === 'preview' || origin.startsWith('http:'))
 
 const services = new URL('./src/services.html', import.meta.url)
 
 export default defineConfig({
+  appType: 'mpa',
   // Keep the entry and HTML at the same level so lazy imports resolve identically.
   build: { rollupOptions: { output: { entryFileNames: '[name]-[hash].js' } } },
   plugins: [
     {
-      name: 'static-services',
+      name: 'static-portfolio',
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          const path = req.url.split('?')[0]
+          if (!seo.entries.has(path)) return next()
+          const type = path.endsWith('.xml')
+            ? 'application/xml'
+            : path.endsWith('.txt')
+              ? 'text/plain'
+              : 'text/html'
+          res.setHeader('Content-Type', type + '; charset=utf-8')
+          res.end(seo.entries.get(path))
+        })
+      },
+      writeBundle(options) {
+        for (const [path, content] of seo.entries) {
+          const file = join(options.dir, path.slice(1))
+          mkdirSync(dirname(file), { recursive: true })
+          writeFileSync(file, content)
+        }
+      },
       transformIndexHtml: {
         order: 'pre',
         handler(html) {
-          return html.replace('<div id="offer"></div>', () => readFileSync(services, 'utf8'))
+          return seo.home(html).replace('<div id="offer"></div>', () => readFileSync(services, 'utf8'))
         },
       },
     },
@@ -35,7 +61,9 @@ export default defineConfig({
               const entry = bundle[file]
               if (!entry?.isEntry || entry.imports.length) return tag
               delete bundle[file]
-              return '<script type="module">' + entry.code.replace(/<\/script/gi, '<\\/script') + '</script>'
+              return (
+                '<script type="module">' + entry.code.replace(/<\/script/gi, '<\\/script') + '</script>'
+              )
             })
         },
       },
