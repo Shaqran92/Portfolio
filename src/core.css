@@ -1,0 +1,27 @@
+.visual {
+  position: relative;
+  width: min(100%, 76svh);
+  justify-self: center;
+  background: radial-gradient(circle, #75eec010, transparent 69%);
+}
+.visual::before {
+  content: '';
+  position: absolute;
+  inset: 5% 5% auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #95ffe10c;
+  pointer-events: none;
+}
+#core {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  touch-action: pan-y;
+  cursor: grab;
+}
+#core:active {cursor: grabbing;}
+@media (max-width:800px) {
+  .visual {width: min(100%, 480px); margin: 10px 0 25px;}
+}
