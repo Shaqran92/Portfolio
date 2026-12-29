@@ -8,7 +8,7 @@ export function showcase(rail, card, advance) {
     clearTimeout(timer)
     const active = visible && !motion.matches && !document.hidden
     rail.classList.toggle('moving', !motion.matches && !rail.matches(':has(:focus-visible)'))
-    rail.classList.toggle('offscreen', !active)
+    rail.classList.toggle('offscreen', !stripVisible || document.hidden)
     if (
       !advance ||
       !active ||
@@ -37,10 +37,17 @@ export function showcase(rail, card, advance) {
     track.style.setProperty('--copies', names.length < 6 ? 4 : 2)
     rail.replaceChildren(track)
   }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
+  // A long project card may remain visible after its title strip has left the screen.
+  let stripVisible = false
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.target === rail) stripVisible = entry.isIntersecting
+      if (entry.target === card) visible = entry.isIntersecting
+    }
     schedule()
-  }).observe(rail.parentElement)
+  })
+  observer.observe(rail)
+  if (advance) observer.observe(card)
   for (const el of [rail, card]) {
     el.addEventListener('focusin', schedule)
     el.addEventListener('focusout', () => requestAnimationFrame(schedule))

@@ -352,8 +352,10 @@ li:nth-child(3n) .skill-icon {
   grid-area: 1 / 1;
 }
 #slides article[inert] {
-  visibility: hidden;
   pointer-events: none;
+}
+#slides article[inert]:not(.exiting) {
+  visibility: hidden;
 }
 #slides {
   background: linear-gradient(120deg, #162d2c, #0f191c 70%);

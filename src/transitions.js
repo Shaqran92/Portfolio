@@ -42,6 +42,7 @@ export function beginSwitch(previous, direction) {
   }
 }
 
+const exits = new WeakMap()
 export function transitionCertificate(container, previous, current, direction) {
   if (reduced.matches || !container.animate) return
   for (const animation of active) {
@@ -50,15 +51,24 @@ export function transitionCertificate(container, previous, current, direction) {
   }
   const outgoing = container.children[previous]
   const incoming = container.children[current]
-  play(
+  outgoing.classList.add('exiting')
+  const exit = play(
     outgoing,
     [
-      { visibility: 'visible', opacity: 1, transform: 'translateX(0)' },
-      { visibility: 'visible', opacity: 0, transform: 'translateX(' + -direction * 24 + 'px)' },
+      { opacity: 1, transform: 'translateX(0)' },
+      { opacity: 0, transform: 'translateX(' + -direction * 24 + 'px)' },
     ],
     0,
     200,
   )
+  exits.set(outgoing, exit)
+  const hide = () => {
+    if (exits.get(outgoing) !== exit) return
+    exits.delete(outgoing)
+    outgoing.classList.remove('exiting')
+  }
+  exit.addEventListener('finish', hide, { once: true })
+  exit.addEventListener('cancel', hide, { once: true })
   Array.from(incoming.children).forEach((part, i) => {
     play(
       part,
@@ -76,12 +86,17 @@ export function revealSections() {
   if (!window.IntersectionObserver || !Element.prototype.animate) return
   const reveals = new WeakMap()
   const observer = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting, boundingClientRect } of entries) {
-      reveals.get(target)?.cancel()
+    for (const { target, isIntersecting, boundingClientRect, rootBounds } of entries) {
+      const previous = reveals.get(target)
+      if (previous) {
+        previous.cancel()
+        reveals.delete(target)
+      }
       if (!isIntersecting || reduced.matches || target.matches(':focus-within')) continue
-      if (target.matches('.bio-panel') && target.getAnimations({ subtree: true }).length) continue
+      if (target.matches('.bio-panel') && [...active].some((a) => target.contains(a.effect.target)))
+        continue
       // Move toward the viewport so a reveal cannot retrigger its own observer.
-      const offset = boundingClientRect.top > innerHeight / 2 ? -16 : 16
+      const offset = boundingClientRect.top > (rootBounds?.height ?? 0) / 2 ? -16 : 16
       const delay = target.matches('.podium article')
         ? 50 * Array.from(target.parentElement.children).indexOf(target)
         : 0
@@ -95,6 +110,13 @@ export function revealSections() {
         520,
       )
       reveals.set(target, animation)
+      animation.addEventListener(
+        'finish',
+        () => {
+          if (reveals.get(target) === animation) reveals.delete(target)
+        },
+        { once: true },
+      )
     }
   })
   document

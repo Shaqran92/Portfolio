@@ -49,7 +49,7 @@ courses.forEach(([file, name, issuer, date, id], i) => {
           id
   slides.insertAdjacentHTML(
     'beforeend',
-    `<article inert><a class="certificate-image" href="/${file}.pdf"><img loading="lazy" src="/${file}.jpg" alt="${issuer} ${name} certificate for Shaqran Hussain"></a><div><div class="label">${issuer} – ${date}</div><h3>${name}${i >= 4 ? ' Professional Certificate' : ''}</h3><p>Credential ID – ${id}</p><a href="/${file}.pdf">View certificate</a><a href="${url}">Verify credential ↗</a></div></article>`,
+    `<article inert><a class="certificate-image" href="/${file}.pdf"><img decoding="async" loading="lazy" src="/${file}.jpg" alt="${issuer} ${name} certificate for Shaqran Hussain"></a><div><div class="label">${issuer} – ${date}</div><h3>${name}${i >= 4 ? ' Professional Certificate' : ''}</h3><p>Credential ID – ${id}</p><a href="/${file}.pdf">View certificate</a><a href="${url}">Verify credential ↗</a></div></article>`,
   )
 })
 function select(index, manual = false) {
@@ -59,6 +59,7 @@ function select(index, manual = false) {
     .querySelectorAll('button')
     .forEach((b, i) => b.setAttribute('aria-pressed', i % courses.length === current))
   Array.from(slides.children).forEach((slide, i) => {
+    if (slide.inert === (i !== current) && slide.hasAttribute('aria-hidden')) return
     slide.inert = i !== current
     slide.setAttribute('aria-hidden', String(slide.inert))
   })
