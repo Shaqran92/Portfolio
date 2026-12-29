@@ -421,14 +421,20 @@
           <template id="contact-form">
             <form method="post">
               <p class="required-note">
-                All fields are required. If sending fails, open your draft in your email app.
+                All fields are required. You can also open a draft in Gmail or your default mail app.
               </p>
               <label>Name *<input name="from_name" required autocomplete="name" /></label
               ><label
                 >Email *<input type="email" name="from_email" required autocomplete="email" /></label
               ><label>Subject *<input name="subject" required /></label
               ><label>Message *<textarea rows="4" name="message" required></textarea></label
-              ><button class="primary">Send message</button><output role="status"></output>
+              ><button class="primary">Send message</button>
+              <div class="draft-actions">
+                <a class="draft" id="gmail" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
+                <a class="draft" id="mail-app">Default mail app</a>
+                <button class="draft" type="button">Copy draft</button>
+              </div>
+              <output role="status"></output>
             </form>
           </template>
         </div>

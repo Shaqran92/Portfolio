@@ -22,6 +22,7 @@ else {
   section.addEventListener('focusin', mountForm)
 }
 
+const submit = contact.querySelector('button.primary')
 const fields = [...contact.querySelectorAll('[required]')]
 const hints = [
   'Enter your name.',
@@ -46,32 +47,54 @@ fields.forEach((field, i) => {
   field.parentElement.after(error)
   field.oninput = () => {
     if (field.hasAttribute('aria-invalid')) validate(field)
-    if (!contact.querySelector('button').disabled) contact.querySelector('output').textContent = ''
+    if (!submit.disabled) contact.querySelector('output').textContent = ''
   }
 })
-const draft = document.createElement('a')
-draft.textContent = 'Open in your email app'
-draft.className = 'draft'
-contact.querySelector('button').after(draft)
+const gmail = contact.querySelector('#gmail')
+const mailApp = contact.querySelector('#mail-app')
+const copy = contact.querySelector('.draft-actions button')
 function updateDraft() {
-  const [name, email, title, body] = fields.map((field) => field.value)
-  draft.href =
+  const [name, email, subject, message] = fields.map((field) => field.value)
+  const signature = [name, email].filter(Boolean).join('\n')
+  const body = [message, signature].filter(Boolean).join('\n\n')
+  const params = new URLSearchParams({ view: 'cm', fs: '1', to: profile.email, su: subject, body })
+  gmail.href = 'https://mail.google.com/mail/?' + params
+  mailApp.href =
     'mailto:' +
     profile.email +
     '?subject=' +
-    encodeURIComponent(title) +
+    encodeURIComponent(subject) +
     '&body=' +
-    encodeURIComponent(body + '\n\n' + name + '\n' + email)
+    encodeURIComponent(body.replace(/\n/g, '\r\n'))
+  return ['To: ' + profile.email, 'Subject: ' + subject, '', body].join('\n')
 }
-draft.href = 'mailto:' + profile.email
+updateDraft()
 contact.addEventListener('input', updateDraft)
-draft.addEventListener('click', updateDraft)
+for (const link of [gmail, mailApp]) link.addEventListener('click', updateDraft)
+copy.onclick = async () => {
+  const status = contact.querySelector('output')
+  if (copy.disabled) return
+  copy.disabled = true
+  const text = updateDraft()
+  try {
+    await navigator.clipboard.writeText(text)
+    status.textContent = 'Draft copied. Paste it into your email app.'
+  } catch {
+    const fallback = document.createElement('textarea')
+    fallback.readOnly = true
+    fallback.setAttribute('aria-label', 'Email draft to copy')
+    fallback.value = text
+    status.replaceChildren('Select and copy your draft below.', fallback)
+    fallback.select()
+  } finally {
+    copy.disabled = submit.disabled
+  }
+}
 contact.noValidate = true
 contact.onsubmit = async (event) => {
   event.preventDefault()
   const form = event.currentTarget
   const status = form.querySelector('output')
-  const submit = form.querySelector('button')
   if (submit.disabled) return
   const invalid = fields.filter((field) => !validate(field))
   if (invalid.length) {
@@ -80,7 +103,7 @@ contact.onsubmit = async (event) => {
     invalid[0].scrollIntoView({ block: 'center', behavior: 'instant' })
     return
   }
-  submit.disabled = true
+  submit.disabled = copy.disabled = true
   status.textContent = 'Sending…'
   try {
     const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
@@ -101,12 +124,12 @@ contact.onsubmit = async (event) => {
     fields.forEach((f) => f.removeAttribute('aria-invalid'))
   } catch {
     status.textContent =
-      'Message not sent. Your draft is still here. Use the email app link above or write to ' +
+      'Message not sent. Your draft is still here. Open it in Gmail, copy it or write to ' +
       profile.email +
       '.'
     status.scrollIntoView({ block: 'nearest' })
   } finally {
-    submit.disabled = false
+    submit.disabled = copy.disabled = false
   }
 }
 
