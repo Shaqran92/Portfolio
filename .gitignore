@@ -1,0 +1,9 @@
+node_modules/
+dist/
+lighthouse/
+.env
+.env.*
+!.env.example
+/assets/avatar.png
+/assets/profile.jpg
+/assets/portrait.bin
