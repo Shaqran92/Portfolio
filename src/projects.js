@@ -52,9 +52,7 @@ function show(index, manual = false, filterDirection = 0) {
    .join('')}</div>
  <details><summary>Methods &amp; evidence</summary><p>${solution}</p><p>${outcome}</p>${projectNotes(id)}</details>
  <a class="write-up" href="${projectPath(id)}">${id === 'mri' ? 'Read research report' : 'Read project write-up'}</a>
- ${repo ? `<a href="${profile.github}/${repo}">View repository</a>` : link ? `<a href="${link}">View project update</a>` : ''}</div>`
-  const source = story.querySelector(':scope > div > a:not(.write-up)')
-  if (source) source.dataset.project = id
+ ${repo ? `<a href="${profile.github}/${repo}" target="_blank" rel="noopener noreferrer">View repository</a>` : link ? `<a href="${link}" data-project="${id}">View project update</a>` : ''}</div>`
   preview.className = id
   if (id === 'citypulse') {
     if (chartObserver) preview.replaceChildren()

@@ -46,7 +46,7 @@ document.addEventListener('click', (event) => {
     action.removeAttribute('download')
     action.target = '_blank'
     action.rel = 'noopener'
-    action.textContent = project.repo ? 'Open on GitHub' : 'Open on LinkedIn'
+    action.textContent = 'Open on LinkedIn'
   } else {
     const pdf = link.pathname.endsWith('.pdf')
     title.textContent =
