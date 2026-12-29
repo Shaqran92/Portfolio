@@ -11,6 +11,7 @@ let x = 0,
   y = 0,
   tx = 0,
   ty = 0
+let pointer
 function request() {
   if (!frame && draw && visible && !document.hidden) frame = requestAnimationFrame(update)
 }
@@ -21,6 +22,12 @@ function update(now) {
   if (dt < 0.022 && !paused) {
     request()
     return
+  }
+  if (pointer) {
+    const r = canvas.getBoundingClientRect()
+    tx = clamp((pointer.clientX - r.left - r.width * 0.5) / (r.width * 0.65))
+    ty = clamp((pointer.clientY - r.top - r.height * 0.39) / (r.height * 0.62))
+    pointer = null
   }
   previous = now
   if (!paused) elapsed += dt
@@ -41,9 +48,7 @@ reduce.onchange = () => {
 }
 const clamp = (x) => Math.min(1, Math.max(-1, x))
 function follow(event) {
-  const r = canvas.getBoundingClientRect()
-  tx = clamp((event.clientX - r.left - r.width * 0.5) / (r.width * 0.65))
-  ty = clamp((event.clientY - r.top - r.height * 0.39) / (r.height * 0.62))
+  pointer = event
   request()
 }
 
@@ -56,13 +61,18 @@ canvas.onpointerdown = (e) => {
   follow(e)
 }
 document.documentElement.onpointerleave = () => {
+  pointer = null
   if (!paused) tx = ty = 0
 }
 canvas.onlostpointercapture = (e) => {
-  if (!paused && e.pointerType !== 'mouse') tx = ty = 0
+  if (!paused && e.pointerType !== 'mouse') {
+    pointer = null
+    tx = ty = 0
+  }
 }
 canvas.onkeydown = (e) => {
   if (!e.key.startsWith('Arrow')) return
+  pointer = null
   e.preventDefault()
   tx = clamp(tx + (e.key === 'ArrowLeft' ? -0.4 : e.key === 'ArrowRight' ? 0.4 : 0))
   ty = clamp(ty + (e.key === 'ArrowUp' ? -0.4 : e.key === 'ArrowDown' ? 0.4 : 0))
@@ -75,20 +85,25 @@ const visibility = new IntersectionObserver(([entry]) => {
   request()
 })
 const compact = matchMedia('(max-width: 650px)').matches
-let worker, busy = false, pending, size = 600
+let worker,
+  busy = false,
+  pending,
+  size = 600
 function drawAsync(...args) {
   if (busy) {
     pending = args
     return
   }
+  pending = null
   busy = true
-  worker.postMessage({size, args})
+  worker.postMessage({ size, args })
 }
 function fallback() {
   worker?.terminate()
   worker = null
   const replacement = canvas.cloneNode(false)
-  for (const key of ['onpointerdown','onlostpointercapture','onkeydown']) replacement[key] = canvas[key]
+  for (const key of ['onpointerdown', 'onlostpointercapture', 'onkeydown'])
+    replacement[key] = canvas[key]
   visibility.disconnect()
   resize.disconnect()
   canvas.replaceWith(replacement)
@@ -101,21 +116,21 @@ function fallback() {
 function init(useWorker = true) {
   if (useWorker && canvas.transferControlToOffscreen && window.Worker) {
     try {
-      worker = new Worker(new URL('./knot.worker.js', import.meta.url), {type:'module'})
-      worker.onerror = event => {
+      worker = new Worker(new URL('./knot.worker.js', import.meta.url), { type: 'module' })
+      worker.onerror = (event) => {
         event.preventDefault()
         fallback()
       }
       worker.onmessage = () => {
         busy = false
-        if (pending) {
+        if (pending && visible && !document.hidden) {
           const args = pending
           pending = null
           drawAsync(...args)
         }
       }
       const surface = canvas.transferControlToOffscreen()
-      worker.postMessage({surface,compact},[surface])
+      worker.postMessage({ surface, compact }, [surface])
       draw = drawAsync
       request()
     } catch {

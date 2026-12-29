@@ -651,10 +651,13 @@ footer {
 
 /* Skip layout below the fold. Remember rendered heights when scrolling back. */
 @media screen {
-  :is(#skills, #projects, #research, #achievements, #services) {
+  :is(#skills, #projects, #research, #achievements, #services, #contact) {
     content-visibility: auto;
     overflow-clip-margin: 6vw;
     contain-intrinsic-block-size: auto var(--section-height);
+  }
+  #contact {
+    --section-height: 750px;
   }
   #skills {
     --section-height: 510px;
@@ -673,6 +676,9 @@ footer {
   }
 }
 @media screen and (max-width: 900px) {
+  #contact {
+    --section-height: 920px;
+  }
   #projects {
     --section-height: 1010px;
   }
@@ -684,5 +690,13 @@ footer {
   }
   #services {
     --section-height: 1930px;
+  }
+}
+
+/* Avoid laying out inactive profile tabs before their accessible state is set. */
+@media (scripting: enabled) {
+  #education:not([role]),
+  #experience:not([role]) {
+    display: none;
   }
 }

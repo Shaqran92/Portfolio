@@ -13,8 +13,17 @@ import { wireServices } from './src/contact.js'
 const $ = (selector) => document.querySelector(selector)
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const mainAction = $('.actions .primary')
+let actionFrame = 0,
+  latestPointer
 mainAction.onpointermove = (event) => {
   if (motion.matches || event.pointerType !== 'mouse') return
+  latestPointer = event
+  if (!actionFrame) actionFrame = requestAnimationFrame(moveAction)
+}
+function moveAction() {
+  actionFrame = 0
+  const event = latestPointer
+  latestPointer = null
   const rect = mainAction.getBoundingClientRect()
   mainAction.style.translate =
     (event.clientX - rect.left - rect.width / 2) * 0.055 +
@@ -22,7 +31,14 @@ mainAction.onpointermove = (event) => {
     (event.clientY - rect.top - rect.height / 2) * 0.08 +
     'px'
 }
-mainAction.onpointerleave = () => (mainAction.style.translate = '')
+function resetAction() {
+  if (actionFrame) cancelAnimationFrame(actionFrame)
+  actionFrame = 0
+  latestPointer = null
+  mainAction.style.translate = ''
+}
+mainAction.onpointerleave = resetAction
+motion.addEventListener('change', resetAction)
 wireServices()
 $('#email').textContent = profile.email
 $('#email').href = 'mailto:' + profile.email
