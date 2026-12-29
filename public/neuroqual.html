@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NeuroQual-AI | MRI quality research – Shaqran Hussain</title>
+    <style>
+      body {
+        max-width: 720px;
+        margin: 5vh auto;
+        padding: 0 6%;
+        font: 17px/1.7 system-ui;
+        background: #091113;
+        color: #d5e5e3;
+      }
+      a,
+      strong {
+        color: #88e9c2;
+      }
+      h1,
+      h2 {
+        line-height: 1.22;
+        color: white;
+      }
+      h1 {
+        font-size: clamp(35px, 6vw, 56px);
+      }
+      h2 {
+        margin-top: 2em;
+      }
+      aside {
+        border-left: 3px solid #88e9c2;
+        padding: 12px 18px;
+        background: #142628;
+      }
+      @media print {
+        body,
+        a,
+        strong,
+        h1,
+        h2,
+        aside {
+          background: white;
+          color: black;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="/#research">← Portfolio research</a>
+      <h1>NeuroQual-AI</h1>
+      <p>Shaqran Hussain · Group lead · Software Engineering, MUET SZAB Campus</p>
+      <aside>
+        Final-year research in progress. We study image quality. These results do not establish clinical
+        readiness or performance on portable ultra-low-field scanners.
+      </aside>
+      <h2>Can a model recognize a defect without a clean reference?</h2>
+      <p>
+        I led the design of our image simulator, quality labels and evaluation protocol. We kept each
+        patient’s related images in one partition. The simulator introduces changes such as motion,
+        uneven brightness and missing image boundaries. Our reference scores track structure, contrast
+        and edge detail.
+      </p>
+      <h2>Phase 7 – Where averages fail</h2>
+      <p>
+        On synthetic validation images from conventional MRI, the residual CNN averaged
+        <strong>97.66% patient-weighted balanced accuracy</strong> over three training seeds. But it
+        caught only 33, 1 and 26 of 89 severe bias-field cases for seeds 42, 17 and 73 respectively. A
+        bias field changes brightness across an image. These results led us to inspect errors by defect
+        type and training seed.
+      </p>
+      <h2>Phase 12.5 – A separate test on reader decisions</h2>
+      <p>
+        We used logistic regression on 25 MRIQC quality measurements to predict whether a reader excluded
+        a T1-weighted examination. For ABIDE I we used 870 examinations from 12 development sites, 72 for
+        validation and 159 for testing at KKI, Trinity and Yale. We grouped doubtful and accepted scans
+        together and fixed the classification threshold at 0.5.
+      </p>
+      <p>
+        The site-balanced model detected <strong>27 of 54 exclusions</strong> and retained
+        <strong>93 of 105 non-exclusions</strong>. Balanced accuracy was 69.29% (95% bootstrap interval
+        61.88–76.67%). Compared with class weighting alone, the paired interval for the difference ranged
+        from −2.73 to +11.80 percentage points. That leaves the benefit of site balancing uncertain.
+      </p>
+      <p>
+        The slice experiment and the reader study use different inputs, labels and evaluation units.
+        Their percentages cannot measure improvement from one phase to the next. In particular, reader
+        exclusion is not an artifact diagnosis.
+      </p>
+      <h2>External validation still needed</h2>
+      <p>
+        Performance varied across sites. Independent evaluation on previously unseen acquisitions,
+        including real ultra-low-field scans rated by experts, is needed to test generalization. We plan
+        to report misses by scanner, site and artifact and examine disagreements between readers.
+      </p>
+      <p>
+        Source material: NeuroQual-AI Phase 7 experiment notes and NeuroQual-Lite Phase 12.5 study
+        protocol and results. This project summary contains no patient images.
+      </p>
+    </main>
+  </body>
+</html>

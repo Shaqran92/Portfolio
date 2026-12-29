@@ -1,0 +1,452 @@
+#home {
+  background:
+    radial-gradient(ellipse 43% 59% at 74% 49%, #13433b5c, transparent),
+    radial-gradient(ellipse 42% 70% at 100% 75%, #27386525, transparent);
+}
+.work-head,
+.work-tags {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.work-head {
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+.work-head h2 {
+  margin-bottom: 0;
+}
+:is(#projects #list, #certifications #issuers) {
+  display: flex;
+  position: relative;
+  gap: 24px;
+  overflow: auto;
+  scrollbar-color: #375951 transparent;
+  scrollbar-width: thin;
+  margin: 0 0 22px;
+  padding-bottom: 10px;
+
+  overscroll-behavior-inline: contain;
+}
+:is(#projects #list, #certifications #issuers) button {
+  flex: none;
+  padding: 12px 0;
+  font-size: clamp(17px, 2vw, 26px);
+  letter-spacing: -0.04em;
+  color: var(--muted);
+  background: none;
+  transition:
+    color 0.3s,
+    border 0.3s;
+  border-bottom: 2px solid transparent;
+}
+
+:is(#projects #list, #certifications #issuers) button[aria-pressed='true'],
+:is(#projects #list, #certifications #issuers) button:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+#list button:focus-visible {
+  outline-offset: -3px;
+}
+#projects .feature {
+  overflow: hidden;
+  background: linear-gradient(120deg, #162d2c, #0f191c 70%);
+  padding: clamp(16px, 2.4vw, 36px);
+}
+#story {
+  min-width: 0;
+}
+#story h3 {
+  margin-top: 7px;
+  font-size: clamp(28px, 3vw, 46px);
+}
+#story h4 {
+  line-height: 1.35;
+}
+#story p {
+  margin: 12px 0;
+  font-size: 15px;
+}
+.work-tags {
+  gap: 6px;
+  margin: 16px 0;
+}
+.work-tags span {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 8px;
+  color: #c8d7d8;
+  font-size: 12px;
+}
+#preview img {
+  max-height: 410px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+#preview figure {
+  width: 100%;
+}
+#story a {
+  display: inline-block;
+  margin-top: 8px;
+}
+#projects .filters {
+  margin-bottom: 10px;
+}
+@media (min-width: 801px) {
+  .feature {
+    min-height: 490px;
+  }
+}
+@media (max-width: 800px) {
+  .work-head {
+    gap: 24px;
+  }
+
+  #projects .filters {
+    flex-wrap: nowrap;
+    overflow: auto;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #375951 transparent;
+  }
+  .filters button {
+    flex: none;
+  }
+
+  :is(#projects #list, #certifications #issuers) {
+    gap: 16px;
+  }
+  #projects .feature {
+    gap: 20px;
+  }
+  #story h4 {
+    margin-top: 10px;
+  }
+  #preview {
+    min-height: 200px;
+  }
+}
+
+:is(#projects #list, #certifications #issuers) {
+  gap: clamp(26px, 3.5vw, 60px);
+  margin-bottom: 0;
+  scrollbar-width: none;
+  padding-bottom: 0;
+}
+:is(#projects #list, #certifications #issuers)::-webkit-scrollbar {
+  display: none;
+}
+:is(#projects #list, #certifications #issuers) button {
+  font-size: clamp(21px, 2.6vw, 40px);
+  line-height: 1.3;
+  padding: 16px 0;
+}
+:is(#projects #list, #certifications #issuers) button:hover {
+  transform: none;
+}
+
+#projects .feature {
+  position: relative;
+}
+#preview > div,
+#preview > a,
+#story > div {
+  animation: none;
+}
+@media (min-width: 801px) {
+  #projects .feature {
+    min-height: clamp(490px, 42vw, 585px);
+  }
+}
+@media (max-width: 800px) {
+  :is(#projects #list, #certifications #issuers) {
+    gap: 22px;
+  }
+  #projects .filters {
+    scrollbar-width: none;
+  }
+  #projects #preview {
+    min-height: clamp(305px, 72vw, 410px);
+  }
+  #projects .feature {
+    align-items: start;
+  }
+  #projects .feature #story {
+    min-height: 330px;
+  }
+}
+@media (max-width: 480px) {
+  #projects #preview {
+    min-height: 300px;
+  }
+}
+
+:is(#projects #list, #certifications #issuers) {
+  margin-bottom: 22px;
+  display: block;
+}
+.titles,
+.titles > div {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+.titles > div {
+  gap: clamp(28px, 4vw, 68px);
+  padding-right: clamp(28px, 4vw, 68px);
+}
+.titles > div[aria-hidden] {
+  display: none;
+}
+:is(#projects #list, #certifications #issuers).moving {
+  overflow: clip;
+}
+.moving .titles > div[aria-hidden] {
+  display: flex;
+}
+.moving .titles {
+  animation: drift 38s linear infinite;
+}
+.moving.offscreen .titles,
+.moving:has(:focus-visible) .titles,
+body:has(dialog[open]) .moving .titles {
+  animation-play-state: paused;
+}
+@keyframes drift {
+  to {
+    transform: translateX(calc(-100% / var(--copies)));
+  }
+}
+.demand {
+  width: 100%;
+  padding: 7%;
+  font: 14px/1.6 monospace;
+}
+.demand figcaption {
+  font-size: 16px;
+}
+.demand label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+.demand input,
+.demand select {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--brand);
+  border-radius: 5px;
+  padding: 5px;
+}
+.demand .bars {
+  height: 130px;
+}
+.demand .bars i {
+  background: #518881;
+}
+.demand .bars i.highlight {
+  background: #b0ffe5;
+}
+.demand output {
+  color: var(--brand);
+}
+@media (prefers-reduced-motion: reduce) {
+  .moving .titles {
+    animation: none;
+  }
+}
+
+#projects .demand select,
+#projects .demand input {
+  width: 0;
+  margin: 0;
+}
+.demand output {
+  display: block;
+}
+.titles button {
+  white-space: nowrap;
+}
+#projects .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  overflow: visible;
+  margin-bottom: 20px;
+}
+#projects .filters {
+  gap: 8px;
+}
+
+#projects .filters button {
+  min-height: 42px;
+}
+#projects .feature {
+  align-items: start;
+}
+#preview {
+  align-self: start;
+  min-width: 0;
+}
+#preview pre {
+  white-space: pre-wrap;
+  font-size: clamp(12px, 1.2vw, 18px);
+}
+#story {
+  overflow-wrap: anywhere;
+}
+#story details a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#projects .demand {
+  padding: 6%;
+  font:
+    14px/1.55 Jakarta,
+    Arial,
+    sans-serif;
+}
+.demand p {
+  margin: 5px 0 12px;
+  font-size: 13px;
+}
+.demand figcaption {
+  font-size: 19px;
+  font-weight: 750;
+}
+.keys {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: #90f0cb;
+  font-weight: 650;
+}
+.keys span {
+  color: #c2b3ff;
+}
+.keys::before,
+.keys span::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+}
+.keys span::before {
+  margin-right: 7px;
+}
+.keys::before {
+  align-self: center;
+  margin-right: -6px;
+}
+.demand .bars {
+  gap: 1px;
+}
+.demand .bars div {
+  height: 100%;
+  flex: 1;
+  display: flex;
+  align-items: end;
+}
+.demand .bars i {
+  background: #90f0cb;
+  border-radius: 1px;
+}
+.demand .bars i + i {
+  background: #c2b3ff;
+}
+.demand .bars .chosen {
+  outline: 1px solid white;
+  background: #ffffff24;
+}
+.demand output {
+  color: var(--ink);
+  font-weight: 650;
+}
+#projects .demand select {
+  color: var(--ink);
+  background: #132326;
+  min-height: 44px;
+}
+#projects .demand input {
+  min-height: 36px;
+}
+#projects .demand label {
+  margin: 6px 0;
+}
+:focus-visible {
+  scroll-margin-block: 105px 24px;
+}
+form .required-note {
+  font-size: 14px;
+  margin: 0;
+}
+form [aria-invalid='true'] {
+  border-color: #ffb6ac;
+}
+.field-error {
+  color: #ffb6ac;
+  font-size: 14px;
+  margin-top: -12px;
+}
+form output {
+  overflow-wrap: anywhere;
+}
+#abilities a,
+#research a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#abilities .evidence {
+  margin: 12px 0 20px;
+  font-size: 15px;
+}
+#research .report {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+@media (max-width: 520px) {
+  #projects .filters button {
+    padding: 8px 11px;
+  }
+
+  #projects .demand {
+    padding: 14px;
+  }
+  #projects .demand figcaption {
+    font-size: 16px;
+  }
+  .keys {
+    font-size: 12px;
+  }
+}
+
+
+form .draft {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  width: fit-content;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) and (pointer: fine) {
+  #list.moving:hover .titles { animation-play-state: paused; }
+}
+#projects #list:not(.moving) .titles,
+#projects #list:not(.moving) .titles > div {
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding-right: 0;
+}
+#projects #list:not(.moving) button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: clamp(16px, 1.43vw, 21px);
+  padding: 10px 0;
+}
