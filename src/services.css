@@ -1,0 +1,117 @@
+.services {
+  display: grid;
+  gap: 42px;
+}
+.service-card {
+  display: grid;
+  grid-template-columns: 44% 50%;
+  gap: 6%;
+  align-items: center;
+}
+.service-card:nth-child(even) {
+  grid-template-columns: 50% 44%;
+}
+.scene {
+  --accent: #87eacf;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9%;
+  min-height: clamp(180px, 21vw, 320px);
+  border: 1px solid var(--line);
+  background: radial-gradient(#294545 1px, transparent 1px) center / 17px 17px, #091619;
+}
+.service-card:nth-child(2) .scene { --accent: #ffb871; order: 1; }
+.service-card:nth-child(3) .scene { --accent: #ffda65; }
+.scene::before {
+  content: '';
+  position: absolute;
+  width: 65%;
+  height: 1px;
+  background: var(--accent);
+  opacity: .65;
+  z-index: -1;
+}
+.scene i {
+  width: 17%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid #385253;
+  border-radius: 24%;
+  background: #112328;
+  color: #b6dad9;
+}
+.scene i:nth-child(2) {
+  width: 32%;
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 48px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.scene svg {width: 57%; height: 57%; stroke: none;}
+@media (prefers-reduced-motion: no-preference) {
+  .scene i { transition: transform .35s ease; }
+  .service-card:is(:hover,:focus-within) i:nth-child(2) { transform: scale(1.08); }
+  .service-card:is(:hover,:focus-within) i:first-child { transform: rotate(-9deg); }
+  .service-card:is(:hover,:focus-within) i:last-child { transform: rotate(9deg); }
+}
+.service-copy ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.service-copy li {
+  border-radius: 20px;
+  background: #203335;
+  padding: 5px 11px;
+  font-size: 13px;
+}
+.bars {
+  display: flex;
+  align-items: end;
+  gap: 4px;
+}
+.bars i {
+  flex: 1;
+  background: linear-gradient(#90f0cb, #206e73);
+  border-radius: 4px 4px 0 0;
+  transform-origin: bottom;
+}
+@media (max-width: 760px) {
+  .service-card,
+  .service-card:nth-child(even) {
+    grid-template-columns: 100%;
+    gap: 26px;
+  }
+  .service-card:nth-child(2) .scene {
+    order: 0;
+  }
+  .scene {
+    max-width: 430px;
+    width: 100%;
+    justify-self: center;
+  }
+  .services {
+    gap: 26px;
+  }
+  .service-copy p {
+    font-size: 15px;
+  }
+}
+
+.service-card,
+.scene,
+.service-copy {
+  min-width: 0;
+}
+
+.scene {
+  overflow: hidden;
+}
+.bars {margin:18px 0 6px;transform-origin:bottom;}
+
